@@ -24,3 +24,4 @@ Project and work instructions override these rules.
 - Comments: explain non-obvious invariants, reasons, or hazards only; never narrate code.
 - Prose: natural tone and sentence-case headings; drop AI clichés ("not only… but also", puffery, em-dash overuse).
 - Agent files: single `AGENTS.md` (omit `CLAUDE.md` or use `@AGENTS.md`) with enduring repo rules and check command only.
+- Improving agents & skills: when asked to add a rule or fix a miss, check adjacent workflows, pillars, or skills where the rule generalizes (and where it must not apply) and propose those extensions concisely; suggest targeted updates when recurring gaps surface, never mutating global instructions silently mid-task.
