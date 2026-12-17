@@ -49,7 +49,7 @@ Launch all seats concurrently with `invoke_subagent` (or the harness subagent eq
 
 Give every seat the **Brief**, its **Dynamic Persona** (perspective, optimization target, horizon, signature knife), and the **Council Charter**:
 
-- **Read-only deliberation**: use web search, file reads, and read-only commands/calculations freely to verify claims and cite concrete source identifiers (URLs, CVEs, paper/doc titles, or file paths); never edit workspace files, commit, or trigger external side effects unless the user explicitly requested an implementation bake-off.
+- **Read-only deliberation**: use web search, file reads, and read-only commands/calculations freely to verify claims and cite concrete source identifiers (URLs, CVEs, paper/doc titles, or file paths); target 1–3 focused searches per round aligned to your lens rather than broad overlapping queries. Never edit workspace files, commit, or trigger external side effects unless the user explicitly requested an implementation bake-off.
 - **Non-convergence is success**: exposing an irreducible tradeoff or missing experiment beats a mushy consensus.
 - **No flattery or hybrid-washing**: skip praise; never propose "combine A and B" unless you prove the hybrid avoids inheriting both downsides.
 - **Argue honestly, flip if broken**: advocate from your persona's lens, but mark `Flipped` or cut confidence if another seat breaks your core bet.
@@ -87,8 +87,8 @@ Top crux: <single empirical test, data point, or value choice that would settle 
 ### 4. Rounds 3–10 — Crux escalation ("New evidence or pass")
 
 Keep context lean: send a **delta-only digest** containing:
-- **Shared Verified Facts** (confirmed claims seats should not re-search unless contesting them).
-- **Prior-round deltas** (1–2 lines per seat for what shifted).
+- **Shared Verified Facts** (only claims independently confirmed by ≥2 seats; seats should not re-search these unless contesting them).
+- **Prior-round deltas** (1–2 lines per seat for what shifted, including new single-seat claims still fair game for rival audit).
 - **Active unresolved cruxes** (the 1–2 concrete splits still open).
 
 Never re-paste full earlier rounds. Enforce **New Evidence or Pass** on Rounds 3+: if a seat's stance was not broken and it has no new angle, it should reply with one line (`Pass (standing pat at <X>%).`). Otherwise require fresh external evidence, a concrete counterexample/mechanism, or a `>10%` shift in this exact format (max ~160 words):
@@ -105,7 +105,7 @@ Remaining crux: <what is still unresolved, or "none">
 
 10 rounds is a ceiling, not a quota. Stop as soon as any condition triggers:
 
-1. **Verified convergence**: ≥80% of seats (e.g. 4 of 5) align on the core answer *and* survived at least one adversarial critique round without an unresolved fatal flaw.
+1. **Verified convergence**: ≥80% of seats (e.g. 4 of 5) align on either a single recommendation or a clean constraint-driven split (mapping each option to explicit conditions) *and* survived at least one adversarial critique round without an unresolved fatal flaw.
 2. **Clean non-convergence (deadlock)**: 2 consecutive rounds produce zero position flips, no confidence swing `>10%`, and no new evidence — or ≥80% of seats output `Pass`.
 3. **Ceiling reached**: Round 10 finishes.
 
