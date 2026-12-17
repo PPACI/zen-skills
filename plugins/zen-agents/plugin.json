@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "zen-agents",
+  "description": "Audit conversation history to design specialist agent teams and pipelines, and continuously tune agents from user feedback and outcomes.",
+  "author": {
+    "name": "Pierre Paci",
+    "url": "https://github.com/PPACI"
+  },
+  "homepage": "https://github.com/PPACI/zen-skills",
+  "repository": "https://github.com/PPACI/zen-skills",
+  "keywords": [
+    "agents",
+    "subagents",
+    "workflow",
+    "audit",
+    "feedback"
+  ]
+}

@@ -19,6 +19,11 @@
       "name": "zen-colab",
       "source": "./plugins/zen-colab",
       "description": "Run Ollama on Google Colab GPUs and expose a local OpenAI-compatible API over SSH."
+    },
+    {
+      "name": "zen-agents",
+      "source": "./plugins/zen-agents",
+      "description": "Audit conversation history to design specialist agent teams and pipelines, and continuously tune agents from user feedback and outcomes."
     }
   ]
 }
