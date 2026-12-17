@@ -49,7 +49,7 @@ Launch all seats concurrently with `invoke_subagent` (or the harness subagent eq
 
 Give every seat the **Brief**, its **Dynamic Persona** (perspective, optimization target, horizon, signature knife), and the **Council Charter**:
 
-- **Read-only deliberation**: use web search, file reads, and read-only commands/calculations freely to verify claims and gather concrete evidence; never edit workspace files, commit, or trigger external side effects unless the user explicitly requested an implementation bake-off.
+- **Read-only deliberation**: use web search, file reads, and read-only commands/calculations freely to verify claims and cite concrete source identifiers (URLs, CVEs, paper/doc titles, or file paths); never edit workspace files, commit, or trigger external side effects unless the user explicitly requested an implementation bake-off.
 - **Non-convergence is success**: exposing an irreducible tradeoff or missing experiment beats a mushy consensus.
 - **No flattery or hybrid-washing**: skip praise; never propose "combine A and B" unless you prove the hybrid avoids inheriting both downsides.
 - **Argue honestly, flip if broken**: advocate from your persona's lens, but mark `Flipped` or cut confidence if another seat breaks your core bet.
@@ -65,11 +65,13 @@ Evidence: <URLs, file paths, or checks run; or "reasoning only">
 Confidence: <0-100>%
 ```
 
+**Async barrier rule:** subagents finish asynchronously and wake the coordinator individually. Wait until all `N` seats reply before advancing a round (note explicitly if a seat fails or stalls). On partial wakeups, output at most one terse status line (e.g. `Round 1: 3/5 received.`) and call no tools until the remaining seats arrive.
+
 **Anti-groupthink guard:** if Round 1 returns unanimous agreement across all seats, spawn 1 fresh Contrarian seat (or task the lowest-confidence seat) specifically to hunt counter-evidence and try to dismantle the consensus before proceeding.
 
 ### 3. Round 2 — Anonymized cross-examination
 
-Strip persona titles so seats only see `Seat A`, `Seat B`, etc. Send the compact Round 1 digest to every existing seat in parallel via `send_message` (reusing each seat's `conversationId` so it keeps its prior memory).
+Strip persona titles so seats only see `Seat A`, `Seat B`, etc. Send the compact Round 1 digest — including cited source identifiers and a short **Shared Verified Facts** line for any claim already confirmed by multiple seats — to every existing seat in parallel via `send_message` (reusing each seat's `conversationId` so it keeps its prior memory). Instruct seats not to re-search confirmed facts unless contesting them, and instead spend tool calls on new angles from their lens.
 
 Require this exact Round 2 output (max ~180 words):
 
@@ -84,13 +86,20 @@ Top crux: <single empirical test, data point, or value choice that would settle 
 
 ### 4. Rounds 3–10 — Crux escalation ("New evidence or pass")
 
-Keep context lean: send a **delta-only digest** (1–2 lines per seat for what changed last round + the 1–2 active unresolved cruxes). Never re-paste full earlier rounds.
+Keep context lean: send a **delta-only digest** containing:
+- **Shared Verified Facts** (confirmed claims seats should not re-search unless contesting them).
+- **Prior-round deltas** (1–2 lines per seat for what shifted).
+- **Active unresolved cruxes** (the 1–2 concrete splits still open).
 
-Enforce **New Evidence or Pass** on Rounds 3+: every seat must contribute at least one of:
-1. Fresh external evidence (new web search, doc lookup, file inspection, or read-only check testing an active crux).
-2. A concrete counterexample or failure mechanism not yet raised.
-3. An explicit position or confidence shift (`>10%`) with reason.
-4. Otherwise reply with one line: `Pass (standing pat at <X>%).`
+Never re-paste full earlier rounds. Enforce **New Evidence or Pass** on Rounds 3+: if a seat's stance was not broken and it has no new angle, it should reply with one line (`Pass (standing pat at <X>%).`). Otherwise require fresh external evidence, a concrete counterexample/mechanism, or a `>10%` shift in this exact format (max ~160 words):
+
+```text
+Camp / stance: <1 sentence naming which side/option you currently hold>
+Shift: <Held | Updated | Flipped | Pass> — <1-sentence reason>
+New evidence or counterexample: <fresh source/check or concrete break; do not re-search verified facts>
+Confidence: <0-100>% (in your current stance)
+Remaining crux: <what is still unresolved, or "none">
+```
 
 ### 5. Automatic stop conditions
 
@@ -106,7 +115,7 @@ Keep the chat response crisp and scannable. For runs of 5+ rounds with heavy cit
 
 Always include:
 
-- **Verdict & agreement meter**: rounds run, stop reason, final split, and mean confidence trajectory (e.g. `Stopped Round 4/10 · Irreducible 3–2 split · Mean confidence 74% -> 59%`).
+- **Verdict & agreement meter**: rounds run, stop reason, final camp split, total flips, and per-camp confidence (avoid averaging confidence across incompatible stances; e.g. `Stopped Round 4/10 · Verified convergence 4–1 · 1 flip, 4 updates · Majority conf 50–75%`).
 - **Seat table (personas revealed)**: `Seat | Dynamic persona | R1 -> Final conf | Shift | Core stance`.
 - **What survived critique**: claims or options backed by cross-seat support or verified evidence.
 - **Unresolved cruxes**: exact disagreements that did not converge, paired with the concrete test, measurement, or value choice that settles each.
