@@ -23,7 +23,7 @@
     {
       "name": "zen-agents",
       "source": "./plugins/zen-agents",
-      "description": "Audit conversation history to design specialist agent teams and pipelines, and continuously tune agents from user feedback and outcomes."
+      "description": "Design and tune specialist agent teams from conversation history, and convene dynamic multi-agent councils to debate open problems."
     }
   ]
 }
