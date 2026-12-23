@@ -15,6 +15,7 @@ zen-skills
 │
 └── plugins/                optional domain add-ons
     ├── zen-agents          craft-agents      audit workflows to design and tune agent teams
+    │                       ux-design-jury    multi-variant UX prototypes judged by independent reviewers
     ├── zen-colab           run-colab-ollama  Ollama on Colab GPUs, exposed locally over SSH
     ├── zen-images          make-images       OpenRouter image generation that works
     └── zen-resale          sell-it           Vinted / Leboncoin listings from photos
@@ -79,6 +80,7 @@ Install only the add-ons you need:
 | Plugin | Skill | Loads when | What changes |
 | --- | --- | --- | --- |
 | zen-agents | [craft-agents](plugins/zen-agents/skills/craft-agents/SKILL.md) | Designing or tuning agents | Mines months of local conversation history to propose a specialist agent team and pipelines, creates primary/subagent definitions with `model: inherit` and read-only reviewers, turns user feedback and A/B outcomes into generalized rules, propagates changes across sibling agents, and audits/prunes bloat. |
+| zen-agents | [ux-design-jury](plugins/zen-agents/skills/ux-design-jury/SKILL.md) | Designing screens or key UI assets | Generates 2–3 genuinely distinct prototype variants (rendered HTML mockups or generated images), delegates blind selection to independent read-only UI and domain reviewers, implements the winner, and verifies interactive feedback and reversibility live. |
 | zen-colab | [run-colab-ollama](plugins/zen-colab/skills/run-colab-ollama/SKILL.md) | Ollama on Google Colab | Checks/bootstraps `google-colab-cli` and SSH `ProxyCommand`, sizes GPU (`T4`/`L4`/`A100`) to model VRAM to save compute units, runs Ollama with `q8_0` KV cache over SSH, exposes a local OpenAI-compatible port, and guards against idle VM billing. |
 | zen-images | [make-images](plugins/zen-images/skills/make-images/SKILL.md) | OpenRouter image work | Endpoint per model family, HTTP 400 pitfalls, observed costs, recipes for realistic portraits, faithful product cleanup, cartoons, sticker packs, and SVG output. |
 | zen-resale | [sell-it](plugins/zen-resale/skills/sell-it/SKILL.md) | Second-hand listings | Listing fields, no invented condition or ISBN, faithful AI-cleaned photos, Leboncoin pickup for bulky items, stable references, one tracker, nothing published without approval. |
