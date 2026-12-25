@@ -15,6 +15,7 @@ zen-skills
 │
 └── plugins/                optional domain add-ons
     ├── zen-agents          craft-agents      audit workflows to design and tune agent teams
+    │                       convene-council   dynamic multi-agent council for open problems
     │                       ux-design-jury    multi-variant UX prototypes judged by independent reviewers
     │                       benchmark-loop    audited benchmark, hard gates, funnel & holdout iteration
     ├── zen-colab           run-colab-ollama  Ollama on Colab GPUs, exposed locally over SSH
@@ -81,6 +82,7 @@ Install only the add-ons you need:
 | Plugin | Skill | Loads when | What changes |
 | --- | --- | --- | --- |
 | zen-agents | [craft-agents](plugins/zen-agents/skills/craft-agents/SKILL.md) | Designing or tuning agents | Mines months of local conversation history to propose a specialist agent team and pipelines, creates primary/subagent definitions with `model: inherit` and read-only reviewers, turns user feedback and A/B outcomes into generalized rules, propagates changes across sibling agents, and audits/prunes bloat. |
+| zen-agents | [convene-council](plugins/zen-agents/skills/convene-council/SKILL.md) | Debating open problems | Dynamically casts 5 orthogonal subagent personas (`model: inherit`, read-only tools + web), runs blind Round 1 proposals, anonymized cross-examination, and up to 10 delta-only crux-escalation rounds with auto-stop on convergence or clean deadlock, leaving seats live for follow-up steering. |
 | zen-agents | [ux-design-jury](plugins/zen-agents/skills/ux-design-jury/SKILL.md) | Designing screens or key UI assets | Generates 2–3 genuinely distinct prototype variants (rendered HTML mockups or generated images), delegates blind selection to independent read-only UI and domain reviewers, implements the winner, and verifies interactive feedback and reversibility live. |
 | zen-agents | [benchmark-loop](plugins/zen-agents/skills/benchmark-loop/SKILL.md) | Open-ended accuracy/perf/model problems | Locks an audited benchmark, tiered pass/fail gates, and a sealed holdout split before coding, filters diverse approaches via a fast-to-full funnel, iterates with anti-Goodhart rules, and validates generalization and worst-case outputs before shipping. |
 | zen-colab | [run-colab-ollama](plugins/zen-colab/skills/run-colab-ollama/SKILL.md) | Ollama on Google Colab | Checks/bootstraps `google-colab-cli` and SSH `ProxyCommand`, sizes GPU (`T4`/`L4`/`A100`) to model VRAM to save compute units, runs Ollama with `q8_0` KV cache over SSH, exposes a local OpenAI-compatible port, and guards against idle VM billing. |
