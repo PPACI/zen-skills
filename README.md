@@ -18,7 +18,8 @@ zen-skills
     │                       improve-skill     evidence-based post-run skill retrospective loop
     │                       ask-the-council   dynamic multi-agent council for open problems
     │                       iterate-to-goal   explore, gate, ablate, and prove solutions on a sealed holdout
-    └── zen-design          pitch-me-ui       multi-variant UI prototypes judged by independent reviewers
+    └── zen-design          map-the-ux        design actor-driven screen maps, flows, and anti-sprawl boundaries
+                            pitch-me-ui       multi-variant UI prototypes judged by independent reviewers
                             review-ui         platform-split UI review via ephemeral read-only subagent
 ```
 
@@ -83,6 +84,7 @@ Install only the add-ons you need:
 | zen-agents | [improve-skill](plugins/zen-agents/skills/improve-skill/SKILL.md) | Post-run skill retrospective | Inspects live idle subagents and transcripts after exercising a skill, separates reproduced bugs and verified facts from guesses, and proposes minimal high-signal updates to `SKILL.md`, `scripts/`, and `references/`. |
 | zen-agents | [ask-the-council](plugins/zen-agents/skills/ask-the-council/SKILL.md) | Debating open problems | Dynamically casts 5 orthogonal subagent personas (`model: inherit`, read-only tools + web), runs blind Round 1 proposals, anonymized cross-examination, and up to 10 delta-only crux-escalation rounds with auto-stop on convergence or clean deadlock, leaving seats live for follow-up steering. |
 | zen-agents | [iterate-to-goal](plugins/zen-agents/skills/iterate-to-goal/SKILL.md) | Open-ended accuracy/perf/model problems | Locks an audited evaluation, tiered pass/fail gates, and a sealed holdout split before coding, filters diverse approaches via a fast-to-full funnel, iterates with anti-Goodhart rules, simplifies via ablation on Dev, and validates generalization and worst-case outputs before shipping. |
+| zen-design | [map-the-ux](plugins/zen-design/skills/map-the-ux/SKILL.md) | Structuring multi-screen apps and flows | Maps actors × operating moments and attention budgets into a minimal Hub + 3–6 screen architecture, designs closed cross-screen evidence loops (Zero Dead Pixels, time-budget separation, Data-by-Reference AI canvases), and stress-tests hard cuts via independent read-only critique before `pitch-me-ui`. |
 | zen-design | [pitch-me-ui](plugins/zen-design/skills/pitch-me-ui/SKILL.md) | Designing screens or key UI assets | Generates 2–3 genuinely distinct prototype variants (rendered HTML mockups or generated images), delegates blind selection to independent read-only UI (`review-ui`) and domain reviewers, implements the winner, and verifies interactive feedback, viewport stability, and reversibility live. |
 | zen-design | [review-ui](plugins/zen-design/skills/review-ui/SKILL.md) | Auditing UI code, screens, or mockups | Loads platform-split directives (`core` + `web`, `mobile`, and/or `macos`) and dynamically spawns a strictly read-only UI/UX and microcopy reviewer subagent (Standard Audit or Blind Jury mode) with zero native agent file. |
 

@@ -13,7 +13,7 @@
     {
       "name": "zen-design",
       "source": "./plugins/zen-design",
-      "description": "Design and audit screens, layouts, and visual assets with multi-variant prototypes, platform-split UI reviews, and blind independent review."
+      "description": "Map multi-screen UX architectures and flows, pitch multi-variant UI prototypes, and run platform-split UI reviews with independent read-only reviewers."
     }
   ]
 }
