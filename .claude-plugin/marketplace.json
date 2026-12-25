@@ -8,12 +8,12 @@
     {
       "name": "zen-agents",
       "source": "./plugins/zen-agents",
-      "description": "Design a skill-first team, run dynamic multi-agent councils, and solve open-ended technical problems through audited eval loops."
+      "description": "Design a skill-first team, sharpen skills from session retrospectives, run dynamic multi-agent councils, and solve open-ended technical problems through audited eval loops."
     },
     {
       "name": "zen-design",
       "source": "./plugins/zen-design",
-      "description": "Design screens, layouts, and visual assets with multi-variant prototypes and blind independent review."
+      "description": "Design and audit screens, layouts, and visual assets with multi-variant prototypes, platform-split UI reviews, and blind independent review."
     }
   ]
 }

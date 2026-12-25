@@ -1,9 +1,9 @@
 ---
-name: find-what-works
-description: Use when invoked via /find-what-works, when solving an open-ended accuracy, performance, latency, model-selection, or algorithm problem where the best technical approach is unknown upfront. Defines an audited evaluation with tiered acceptance gates and a sealed holdout split, explores diverse candidates through a fast-to-full funnel, and iterates with anti-gaming rules until all gates pass.
+name: iterate-to-goal
+description: Use when invoked via /iterate-to-goal, when solving an open-ended accuracy, performance, latency, model-selection, or algorithm problem where the best technical approach is unknown upfront. Defines an audited evaluation with tiered acceptance gates and a sealed holdout split, explores diverse candidates through a fast-to-full funnel, iterates with anti-gaming rules until gates pass, then simplifies via ablation before holdout validation.
 ---
 
-# Find what works
+# Iterate to goal
 
 Replace ad-hoc tweaking and single-approach tunnel vision with an audited benchmark, hard acceptance gates, broad exploration, and disciplined iteration until the target threshold is crossed. Pairs cleanly with `/goal` for unattended multi-iteration runs.
 
@@ -48,7 +48,16 @@ Promote the top 2–3 finalists into the real production pipeline and run the fu
   - Never silently lower a Tier 1 threshold or drop hard cases to make a run pass.
   - Only modify a benchmark metric if an independent audit proves a genuine measurement bug — then re-run the baseline on the corrected metric so comparisons stay apples-to-apples.
 
-### 4. Unseal holdout, verify qualitatively, and ship
+### 4. Simplify and ablate before unsealing holdout
+
+Iteration naturally accumulates patches, fallback branches, and special-case thresholds — yet ~90% of the gain usually comes from ~10% of the design. Before shipping or touching Holdout, **prune the winning solution down to its simplest robust core**:
+
+- **Audit every added rule**: list every heuristic, post-processing stage, and magic constant introduced during Step 3 and flag anything tailored to a specific Dev case or benchmark threshold.
+- **Strip benchmark-coupled workarounds**: delete rules shaped around harness edges or single-sample quirks; replace ad-hoc thresholds with smooth, domain-general invariants.
+- **Run a subtraction / ablation pass on Dev**: remove dead code, merge duplicated logic into single helpers, and drop redundant stages or marginal heuristics one group at a time. Re-run Dev after pruning — keep any simplification that maintains all Tier 1 gates (preferring fewer moving parts over `+0.1%` Dev micro-gains).
+- **Log the simplified finalist**: record net lines removed and before/after Dev metrics so you graduate the leanest, most generalizable architecture to Holdout.
+
+### 5. Unseal holdout, verify qualitatively, and ship
 
 Passing Dev numeric gates is necessary, not sufficient:
 

@@ -30,8 +30,8 @@ Read [references/history-mining.md](references/history-mining.md) for log locati
 
 Apply these defaults unless overridden:
 
-- **Portable skill (default)**: `<plugin-or-skills-dir>/<verb-phrase>/SKILL.md` (conversational action name like `pitch-me-ui` or `ask-the-council`, frontmatter strictly `name` + `description` starting with `Use when`, heavy details moved to `references/`).
-- **Independent review inside a skill**: instruct the skill to spin up a read-only subagent (`model: inherit`, no write/edit tools), give it concrete perception checks (rendered frames, diffs, lint/slop scripts), and require a contracted verdict (`BLOCK / REVISE / SHIP` + priority-ordered `Severity | Location | Failure | Concrete fix` table).
+- **Portable skill (default)**: `<plugin-or-skills-dir>/<verb-phrase>/SKILL.md` (conversational action name like `pitch-me-ui` or `ask-the-council`, frontmatter strictly `name` + `description` starting with `Use when`, heavy details moved to `references/`). Place reusable helper scripts in a skill's `scripts/` folder, never trapped inside `.agents/agents/<role>/`.
+- **Independent review inside a skill**: instruct the skill to spin up a read-only subagent (`model: inherit`, no write/edit tools — via `define_subagent` + `invoke_subagent`, or a generic read-only subagent with assembled references prepended on harnesses without `define_subagent`), give it concrete perception checks (rendered frames, diffs, lint/slop scripts), and require a contracted verdict (`BLOCK / REVISE / SHIP` + priority-ordered `Severity | Location | Failure | Concrete fix` table).
 - **Private project agent (exception only)**: use repo-local `.agents/agents/` only when a private project has its own dedicated multi-stage pipeline (Director -> Builder -> Reviewer) that stays bound to that workspace. Keep project `AGENTS.md` wiring to 1-2 lines.
 - **Guardrails**: add explicit cost caps or "never publish, send, or delete irreversibly without explicit confirmation" gates wherever external services or public channels are involved.
 

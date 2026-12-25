@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "zen-design",
-  "description": "Design screens, layouts, and visual assets with multi-variant prototypes and blind independent review.",
+  "description": "Design and audit screens, layouts, and visual assets with multi-variant prototypes, platform-split UI reviews, and blind independent review.",
   "author": {
     "name": "Pierre Paci",
     "url": "https://github.com/PPACI"

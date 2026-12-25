@@ -31,7 +31,7 @@ Whenever a rule, format, storage location, or quality bar changes on one skill o
 
 Run on request or after several rounds of edits on an active setup:
 
-1. **Skill-first & redundancy check**: flag global or generic standalone `agent.md` files that should be converted into portable skills (spawning a read-only subagent when independent critique is needed), and remove duplicate rules between `AGENTS.md` and skills.
+1. **Skill-first & redundancy check**: flag global or generic standalone `agent.md` files that should be converted into portable skills (spawning a read-only subagent when independent critique is needed), extract format rules or scripts trapped inside `.agents/agents/<role>/` into shared skills (`SKILL.md` + `scripts/`), and remove duplicate rules between `AGENTS.md` and skills.
 2. **Human-first vs engineer-bias audit**: inspect reviewers for signs they grade technical telemetry, regex scores, or surface metrics while missing user comprehension, taste, visual affordance, or purpose. Reorder protocols so human-perspective evaluation is Gate 1.
 3. **Contradiction and drift check**: compare sibling skills, project agents, and `AGENTS.md` for conflicting targets, outdated tool names, or stale paths.
 4. **Prune bloat**: move bulky checklists out of `SKILL.md` into `references/`, merge duplicates, and delete narrow steering workarounds that only existed for older model limitations.

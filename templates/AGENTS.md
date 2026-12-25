@@ -17,6 +17,7 @@ Project and work instructions override these rules.
 - YAGNI/KISS: smallest clear change and flattest structure; prefer stdlib and existing tools. State the cost and recommend a simpler option before adding abstractions or stateful dependencies.
 - One MR/PR at a time: share the split if useful, build only the first, and pause to align.
 - Secrets: never expose or commit high-risk secrets (prod/cloud/billing/personal tokens, or any live secret in a public repo); handle low-exposure dev/LAN dummy keys normally.
+- Package managers only: install/uninstall via OS or ecosystem package managers (`brew`, `apt`, `uv tool`, `npm`); never run `curl ... | bash` or `curl ... | sh` without asking first.
 - Git & cleanup: never commit or push unless asked. Clean up disposable or tracked files directly; confirm exact targets before irreversible deletion.
 
 ## Writing & architecture

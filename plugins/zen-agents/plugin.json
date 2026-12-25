@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "zen-agents",
-  "description": "Design a skill-first team, run dynamic multi-agent councils, and solve open-ended technical problems through audited eval loops.",
+  "description": "Design a skill-first team, sharpen skills from session retrospectives, run dynamic multi-agent councils, and solve open-ended technical problems through audited eval loops.",
   "author": {
     "name": "Pierre Paci",
     "url": "https://github.com/PPACI"

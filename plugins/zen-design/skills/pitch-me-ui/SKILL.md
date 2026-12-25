@@ -33,14 +33,15 @@ Vary structure, hierarchy, navigation, or art direction — never produce three 
 
 Launch **at least 2 independent, read-only reviewers in parallel** (never self-judge the winner):
 
-- **UI/UX reviewer**: judges visual affordance, hierarchy, typography, spacing/wrapping, microcopy restraint, and interactive reversibility.
-- **Domain / user reviewer**: judges real-world usefulness, domain accuracy, legibility under real task conditions, and credibility.
+- **UI/UX reviewer (via `review-ui` skill)**: follow the `review-ui` skill in **Blind Jury Mode** — select the matching platform reference(s) (`web`, `mobile`, and/or `macos`) alongside `core.md`, and dynamically create/invoke a strictly read-only UI reviewer subagent (`define_subagent` with `EnableWriteTools: false` + `invoke_subagent`, or an isolated read-only subagent on harnesses without `define_subagent`). Do not rely on a pre-installed native `ui-reviewer` agent file.
+- **Domain / user reviewer**: judges real-world usefulness, domain accuracy, legibility under real task conditions, and credibility (use the project's read-only domain reviewer agent if one exists, or dynamically define an ephemeral read-only domain subagent).
 
 Instruct every reviewer to:
 
 1. Inspect **every candidate image directly** (`read_file` / visual inspection — never judge from filenames or prompts alone).
 2. Return a **single ranked verdict**: `Winner: v1 | v2 | v3 (or explicit hybrid)` with a 1-line rationale per variant.
 3. List any **P0/P1 fixes** required before implementing the winner (e.g., perspective distortion, baked-in text/artifacts, missing affordances, opaque sprite backgrounds).
+4. Audit **multi-scenario generalization & widget utility**: flag overlays, labels, or defaults hardcoded to a single demo input/environment, and question high-footprint panels that duplicate context already visible to the user or fail to adapt cleanly across modes (e.g., live vs. review).
 
 If reviewers split on the winner, prefer the domain reviewer's call on real-task clarity and the UI reviewer's call on surface/layout hygiene — or synthesize one quick hybrid and verify it.
 
@@ -51,4 +52,6 @@ If reviewers split on the winner, prefer the domain reviewer's call on real-task
   - Immediate visible feedback on every primary action.
   - Full reversibility of dismissed panels or cards (no lost data).
   - Clear visual separation and action locks between preview/historical states and live controls.
+  - Spatial stability & viewport preservation: clicking, selecting, or scrubbing an item already visible in a list, canvas, map, or timeline moves only the selection/playhead indicator without shifting the surrounding viewport under the user's cursor (except on explicit follow-live or re-center actions).
   - Zero clipping, wrapping orphans, opaque sprite boxes, or console errors at the target viewport.
+- For major or multi-screen implementations, run `review-ui` (Standard Audit Mode) on the implemented views and live screenshots before shipping.
