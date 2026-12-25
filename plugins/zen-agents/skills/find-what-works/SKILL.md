@@ -1,9 +1,9 @@
 ---
-name: benchmark-loop
-description: Use when solving an open-ended accuracy, performance, latency, model-selection, or algorithm problem where the best technical approach is unknown upfront. Defines an audited benchmark with tiered acceptance gates and a sealed holdout split, explores diverse candidates through a fast-to-full funnel, and iterates with anti-gaming rules until all gates pass.
+name: find-what-works
+description: Use when invoked via /find-what-works, when solving an open-ended accuracy, performance, latency, model-selection, or algorithm problem where the best technical approach is unknown upfront. Defines an audited evaluation with tiered acceptance gates and a sealed holdout split, explores diverse candidates through a fast-to-full funnel, and iterates with anti-gaming rules until all gates pass.
 ---
 
-# Benchmark loop
+# Find what works
 
 Replace ad-hoc tweaking and single-approach tunnel vision with an audited benchmark, hard acceptance gates, broad exploration, and disciplined iteration until the target threshold is crossed. Pairs cleanly with `/goal` for unattended multi-iteration runs.
 

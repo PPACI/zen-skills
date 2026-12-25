@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "zen-agents",
-  "description": "Design and tune specialist agent teams from conversation history, and convene dynamic multi-agent councils to debate open problems.",
+  "description": "Design a skill-first team, run dynamic multi-agent councils, and solve open-ended technical problems through audited eval loops.",
   "author": {
     "name": "Pierre Paci",
     "url": "https://github.com/PPACI"
@@ -12,9 +12,8 @@
     "agents",
     "subagents",
     "council",
-    "debate",
+    "evaluation",
     "workflow",
-    "audit",
-    "feedback"
+    "audit"
   ]
 }

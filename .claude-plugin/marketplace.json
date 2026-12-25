@@ -6,24 +6,14 @@
   },
   "plugins": [
     {
-      "name": "zen-images",
-      "source": "./plugins/zen-images",
-      "description": "Image generation and editing through OpenRouter, with model pitfalls and costs."
-    },
-    {
-      "name": "zen-resale",
-      "source": "./plugins/zen-resale",
-      "description": "Second-hand listings on Vinted or Leboncoin, from photos to shipping."
-    },
-    {
-      "name": "zen-colab",
-      "source": "./plugins/zen-colab",
-      "description": "Run Ollama on Google Colab GPUs and expose a local OpenAI-compatible API over SSH."
-    },
-    {
       "name": "zen-agents",
       "source": "./plugins/zen-agents",
-      "description": "Design and tune specialist agent teams from conversation history, and convene dynamic multi-agent councils to debate open problems."
+      "description": "Design a skill-first team, run dynamic multi-agent councils, and solve open-ended technical problems through audited eval loops."
+    },
+    {
+      "name": "zen-design",
+      "source": "./plugins/zen-design",
+      "description": "Design screens, layouts, and visual assets with multi-variant prototypes and blind independent review."
     }
   ]
 }

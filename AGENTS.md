@@ -18,7 +18,7 @@ description: Use when [specific triggering condition]. [What it does.]
 ---
 ```
 
-- `name`: a short phrase saying what the skill does (`make-images`), matching the folder. No `zen-` prefix: the plugin namespaces it.
+- `name`: a short conversational verb phrase saying what the skill does (`build-my-team`, `pitch-me-ui`), matching the folder. No `zen-` prefix: the plugin namespaces it.
 - `description`: starts with "Use when", at most 1024 characters, states when to load the skill rather than summarizing its workflow.
 - Move long material to `references/` inside the skill folder.
 
@@ -43,6 +43,26 @@ description: Use when [specific triggering condition]. [What it does.]
 ```bash
 claude plugin validate .claude-plugin/marketplace.json   # if Claude Code is installed
 for p in plugins/*; do agy plugin validate "$p"; done    # or: claude plugin validate "$p"
-jq -e '.plugins | map(.name)' .agents/plugins/marketplace.json >/dev/null
+python3 - <<'PY'
+import json, pathlib, re, sys
+root = pathlib.Path(".")
+dirs = sorted(p.name for p in (root / "plugins").iterdir() if p.is_dir())
+cm = json.loads((root / ".claude-plugin/marketplace.json").read_text())["plugins"]
+am = json.loads((root / ".agents/plugins/marketplace.json").read_text())["plugins"]
+assert sorted(p["name"] for p in cm) == dirs, "claude marketplace plugin list mismatch"
+assert sorted(p["name"] for p in am) == dirs, "agents marketplace plugin list mismatch"
+cm_desc = {p["name"]: p["description"] for p in cm}
+for d in dirs:
+    pj = json.loads((root / "plugins" / d / "plugin.json").read_text())
+    assert pj["name"] == d and "version" not in pj, f"{d}/plugin.json name/version error"
+    assert pj["description"] == cm_desc[d], f"{d} description drift"
+    for sk in sorted((root / "plugins" / d / "skills").glob("*/SKILL.md")):
+        fm = re.match(r"^---\n(.*?)\n---\n", sk.read_text(), re.S)
+        assert fm, f"{sk}: missing frontmatter"
+        keys = [l.split(":", 1)[0].strip() for l in fm.group(1).splitlines() if l.strip()]
+        assert keys == ["name", "description"], f"{sk}: keys={keys}"
+        assert f"name: {sk.parent.name}\n" in fm.group(1) and "description: Use when " in fm.group(1), f"{sk}: bad name/description"
+print("OK:", ", ".join(dirs))
+PY
 npx skills add . -l
 ```

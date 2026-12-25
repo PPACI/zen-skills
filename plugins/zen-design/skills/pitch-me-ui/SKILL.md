@@ -1,9 +1,9 @@
 ---
-name: ux-design-jury
-description: Use when designing or improving screens, navigation flows, visual layouts, or key UI assets (diagrams, maps, courts, cards). Generates 2–3 distinct prototype variants via image generation or rendered HTML mockups and delegates blind selection to independent read-only reviewers before implementation.
+name: pitch-me-ui
+description: Use when invoked via /pitch-me-ui, when designing or improving screens, navigation flows, visual layouts, or key UI assets (diagrams, maps, courts, cards). Generates 2–3 distinct prototype variants via image generation or rendered HTML mockups and delegates blind selection to independent read-only reviewers before implementation.
 ---
 
-# UX design jury
+# Pitch me UI
 
 Replace single-shot design guesswork with parallel prototype variants judged by independent, read-only reviewers before writing production UI code.
 
