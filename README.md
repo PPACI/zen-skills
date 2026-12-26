@@ -25,6 +25,7 @@ zen-skills
                             pitch-me-ui       multi-variant UI prototypes judged by independent reviewers
                             review-ui         platform-split UI review via ephemeral read-only subagent
                             test-the-ux       real-browser Playwright E2E invariant review for live web apps
+                            publish-an-epub   compile Ligne Claire illustrated Apple Books EPUB 3 guides for iPad
 ```
 
 ## Quick start
@@ -95,6 +96,7 @@ Install only the add-ons you need:
 | zen-design | [pitch-me-ui](plugins/zen-design/skills/pitch-me-ui/SKILL.md) | Designing screens or key UI assets | Generates 2–3 genuinely distinct prototype variants (rendered HTML mockups or generated images), delegates blind selection to independent read-only UI (`review-ui`) and domain reviewers, implements the winner, and verifies interactive feedback, viewport stability, and reversibility live. |
 | zen-design | [review-ui](plugins/zen-design/skills/review-ui/SKILL.md) | Auditing UI code, screens, or mockups | Loads platform-split directives (`core` + `web`, `mobile`, and/or `macos`) and dynamically spawns a strictly read-only UI/UX and microcopy reviewer subagent (Standard Audit or Blind Jury mode) with zero native agent file. |
 | zen-design | [test-the-ux](plugins/zen-design/skills/test-the-ux/SKILL.md) | Verifying live web apps in a real browser | Runs an isolated real-Chrome Playwright E2E invariant review (`channel: 'chrome'`, fail-fast console/network spy, decoded media & scrub sync, entity continuity, full CRUD reload persistence, WCAG selector parity, and direct visual screenshot inspection) and leaves a permanent regression gate. |
+| zen-design | [publish-an-epub](plugins/zen-design/skills/publish-an-epub/SKILL.md) | Publishing illustrated iPad EPUB 3 guides | Locks a cohesive Ligne Claire Éditoriale cover, sequentially generated and visually inspected Nano Banana plates, and a validated Apple Books EPUB 3 bundle with serif/sans editorial CSS. |
 
 ## How it fits with work instructions
 

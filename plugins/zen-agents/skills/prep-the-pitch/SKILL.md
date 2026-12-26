@@ -57,3 +57,4 @@ Present a concise pointer to the playbook, highlight any immediate UX/demo-readi
 
 - **5-minute live roleplay sparring**: play the toughest buyer and operator personas in chat to drill the presenter on objections before the meeting.
 - **Targeted pre-demo UX polish**: implement only high-leverage credibility upgrades (e.g., opt-in glossary toggle in settings, methodology tooltips on proprietary metrics, or fixing confusing labels spotted during Step 1).
+- **iPad EPUB export**: optionally hand off the finalized playbook to **`publish-an-epub`** to produce an illustrated Ligne Claire Apple Books edition for offline study.
