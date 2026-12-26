@@ -8,7 +8,7 @@
     {
       "name": "zen-agents",
       "source": "./plugins/zen-agents",
-      "description": "Design a skill-first team, sharpen skills from session retrospectives, run dynamic multi-agent councils, solve open-ended technical problems through audited eval loops, and ship full products autonomously via adversarial critique and swarm QA."
+      "description": "Design a skill-first team, sharpen skills from session retrospectives, run dynamic multi-agent councils, solve open-ended technical problems through audited eval loops, ship full products autonomously via adversarial critique and swarm QA, and run self-improving audience growth loops."
     },
     {
       "name": "zen-design",
