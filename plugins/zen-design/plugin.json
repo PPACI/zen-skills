@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "zen-design",
-  "description": "Map multi-screen UX architectures and flows, pitch multi-variant UI prototypes, and run platform-split UI reviews with independent read-only reviewers.",
+  "description": "Map multi-screen UX architectures and flows, pitch multi-variant UI prototypes, run platform-split static UI reviews, and verify live web apps with Playwright runtime UX invariants.",
   "author": {
     "name": "Pierre Paci",
     "url": "https://github.com/PPACI"

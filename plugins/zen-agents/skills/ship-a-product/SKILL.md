@@ -53,16 +53,17 @@ This skill explicitly authorizes calling the `swarm` tool to run parallel implem
 
 Instruct every author to post its exact DB/API/JSON schemas to the board within its first few minutes. Have `qa-reviewer` audit all posted contracts immediately for field mismatches, missing statistical/safety guards, compliance leaks, or dead-end links so bugs are fixed *before* integration.
 
-### 5. Run Live Multi-Persona Simulation & Polish Loop (Phase B QA)
+### 5. Run Live Multi-Persona Simulation & Playwright QA Loop (Phase B QA)
 
 Once core tracks pass build/unit tests and wire cleanly:
 
-- Have `qa-reviewer` start the real compiled app locally and drive a real browser (`chrome-cdp` or built-in browser automation) at target viewport(s), simulating **3 distinct personas**:
+- Have `qa-reviewer` apply **`test-the-ux`** (Playwright with `channel: 'chrome'` against an isolated test port + fail-fast `pageerror` / `console.error` / HTTP `>= 400` listeners; use Chrome DevTools MCP to diagnose complex DOM/layout/network failures; reserve `chrome-cdp` strictly for external logged-in sites, never for product QA).
+- Deliver a **permanent, runnable `npm run test:e2e` Playwright invariant suite** (never a throwaway script) that exercises **3 distinct personas** at target viewport(s) with **anti-vacuity assertions** (`frames/items >= N`, `videoWidth > 0`, `readyState >= 2`, and real CRUD persistence across `page.reload()`):
   1. **Primary Operational User** (core job under real time pressure + compliance/safety gates),
-  2. **Power User / Operator** (deep workflows, shortcuts, imports/exports, error/override paths),
-  3. **Buyer / Decision-Maker (Marketing & WOW Test)** (first-impression visual craft, pitch tour, honesty vs. incumbents, top 3 high-impact polish upgrades).
-- Require full-window screenshots of every screen inspected directly via `read_file` (flagged with `Screenshot: <path> | <summary>` for the Swarm UI).
-- Route every `P0`, `P1`, and high-impact WOW upgrade directly to the owning author, rebuild, and re-run live browser QA until the verdict is **`PASS` (`0 P0`, `0 P1`)**. Inspect key final screenshots yourself before approving release.
+  2. **Power User / Operator** (deep workflows, shortcuts, full CRUD + reload truth, imports/exports, error/override paths),
+  3. **Buyer / Decision-Maker (Marketing & WOW Test)** (first-impression visual craft, onboarding/pitch flow, honesty vs. incumbents, top 3 high-impact polish upgrades).
+- Require full-window screenshots of every primary screen (including decoded media + overlaid graphics) inspected directly via `read_file` (flagged with `Screenshot: <path> | <summary>` for the Swarm UI).
+- Route every `P0`, `P1`, and high-impact WOW upgrade directly to the owning author, rebuild, and re-run `npm run test:e2e` + visual inspection until the verdict is **`PASS` (`0 P0`, `0 P1`, `0` console/HTTP errors)**. Inspect key final screenshots yourself before approving release.
 
 ### 6. Ship cleanly with measured proof
 
