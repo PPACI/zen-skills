@@ -2,8 +2,10 @@
 
 Apply these checks alongside the core passes for every web app, browser dashboard, or HTML/CSS/SVG mockup.
 
-### W1. Viewport & CSS Layout Math
-- Audit target desktop widths (`1280–1440 px` at 2× Retina) and any supported narrow/split-screen widths for unintended horizontal scroll, clipped badges, or stretched grid rows leaving `> 40%` dead whitespace.
+### W1. Viewport, Toolbar Budget & CSS Layout Math
+- Audit target desktop widths (`1280–1440 px` at 2× Retina) and any supported narrow/split-screen widths (including when a side drawer or modal is open) for unintended horizontal scroll, clipped badges/buttons, or stretched grid rows leaving `> 40%` dead whitespace.
+- **Floating overlay & toolbar crowding**: Flag video, map, or canvas top/bottom overlays carrying `> 4–5` interactive pills/selects or overflowing their container width; require moving setup, import, and source-switching controls into a unified settings drawer or parent header.
+- **Cross-screen consistency**: Verify shared workflows (source selection, file import, batch actions, filters, export, cancel/undo) use consistent labels, homes, and visual hierarchy across every route rather than duplicating slightly different triggers on multiple screens.
 - Require `font-variant-numeric: tabular-nums` and `whitespace-nowrap` on compact live counters, prices, timestamps, and unit readouts so digits never jitter or break across lines.
 - Verify long user strings and inline error banners wrap cleanly without breaking card geometry or hiding sibling controls.
 
