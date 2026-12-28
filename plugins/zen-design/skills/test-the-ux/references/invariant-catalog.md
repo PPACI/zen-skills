@@ -36,7 +36,8 @@ Catches:
 Never assert only that a `<video>` element exists. Verify live media behavior:
 - **True decode:** wait for `video.readyState >= 2 && video.videoWidth > 0` before taking evidence screenshots or reading geometry.
 - **Initial segment seek:** opening a specific clip or event must seek the player to the segment's real start timestamp — never sit at `0:00` on an unrelated black intro frame.
-- **0 ms synchronous scrub purge:** when scrubbing far from the current timestamp (while new data or async inference is still in flight), stale overlays (SVG/Canvas annotations, event cards) MUST clear synchronously (`0 ms`), never remain frozen over the new frame.
+- **0 ms synchronous scrub purge vs. forward playback continuity:** when scrubbing far from the current timestamp (`seeking`, backward jump, or large forward jump while new data is still in flight), stale overlays MUST clear synchronously (`0 ms`). Conversely, during **continuous normal forward `play()`** (including cold/uncached start), brief async gaps MUST NOT strobe overlays ON/OFF at 4–5 Hz: sample overlay elements every `100–150 ms` (or via `rAF`) across `5+ s` of live playback and assert **`0` strobe drops (`>0 -> 0`)**, sustained presence, and zero dead-zone wipes between playhead time and causal/live horizons.
+- **Motion evidence beyond static PNGs:** a single screenshot cannot detect flicker, stutter, or 4-second cold-start freezes. Pair continuous DOM/SVG temporal sampling with a short Playwright `recordVideo` clip (or frame strip every `200 ms`) whenever auditing live video or animated overlays.
 - **Stale async reply discard:** if an async request for timestamp `t1` resolves after the playhead moved to `t2`, discard it rather than overwriting `t2`'s UI.
 - **Frame-accurate stepping:** clicking `+1 frame` / `-1 frame` (or keyboard step shortcuts) MUST advance **both** the overlay/annotation index **and** `video.currentTime` (and visually change the decoded frame).
 - **Zero dishonest fallback:** if annotations or derived data do not exist for the selected clip/item, show an honest empty/extract prompt — NEVER silently bind another clip's overlay data onto the current video.
@@ -53,7 +54,7 @@ Whenever the same entity or active selection appears in multiple panels (e.g. ti
 
 When rendering tracked entities, markers, or trails over time, step across `>= 10` consecutive frames/ticks and assert physical invariants (never pass vacuously with `0` evaluated frames):
 - **Bounded motion / no teleportation:** across small `dt`, matched physical entities cannot jump beyond realistic speed or cross illegal domain boundaries (e.g. partition lines, walls, zones).
-- **Identity & label immutability:** a continuously tracked physical entity must never flip its label/ID mid-motion between consecutive close frames (`dist < threshold => same label`).
+- **Identity & label immutability:** a continuously tracked physical entity must never flip its label/ID mid-motion between consecutive close frames (`dist < threshold => same label`). When checking nearest-neighbor matches, distinguish a newly appearing entity standing beside an already-persisting neighbor (whose original label is still present at the same spot) from a true flip.
 - **Cardinality / bijection rules:** enforce uniqueness invariants per group/zone (e.g., zero duplicate labels/IDs in the same group, at most one unique-role token per side).
 - **Anchored geometry (zero detached trails):** motion trails, connectors, and callouts must terminate directly at their owning entity's current coordinates and reset cleanly on seeks, rewinds, or large jumps — never leave orphaned floating segments across the canvas.
 

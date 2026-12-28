@@ -41,11 +41,12 @@ If the web frontend lacks Playwright, install `@playwright/test` (`npm i -D @pla
 Write clean, deterministic specs in `e2e/` using the **Fail-Fast Runtime Spy** pattern from `references/invariant-catalog.md`:
 - Attach `page.on('pageerror')`, `page.on('console')` (`error`), and `page.on('response')` (`status >= 400`, excluding explicitly asserted `403`/`404` probes) to every test.
 - **Anti-Vacuity Rule:** every loop or media assertion must assert a minimum non-zero sample count (`framesEvaluated >= 10`, `videoWidth > 0`, `readyState >= 2`, actual DOM/value delta) so empty states never produce a false green test.
+- **Continuous Temporal Probe Rule:** never test video, streaming, or animated overlays exclusively with `pause()` or a single check after `waitForTimeout(...)` on pre-warmed caches. Run real `play()` on a cold/uncached state while sampling DOM/SVG presence every `100–150 ms` (or via `rAF`) for `5+ s`, asserting `0` strobe drops (`>0 -> 0`), bounded cold-start time-to-first-overlay, and sustained coverage alongside `0 ms` scrub purge.
 - **Idempotence Rule:** never pollute shared local DB/caches in ways that make run #2 fail; stub slow/precompute endpoints or clean up created CRUD test records before ending the test.
 
-### 3. Run the suite and inspect real decoded screenshots
+### 3. Run the suite and inspect real decoded screenshots (and motion clips)
 
-Run `npm run build && npm run test:e2e`. Capture full-window screenshots on primary states (especially decoded video + overlaid graphics, active drawers, and restricted views) and **inspect every captured screenshot directly with `read_file`**.
+Run `npm run build && npm run test:e2e`. Capture full-window screenshots on primary states (especially decoded video + overlaid graphics, active drawers, and restricted views) and **inspect every captured screenshot directly with `read_file`**. For real-time/video/animated surfaces where a single PNG cannot reveal blinking, stutter, or freezes, pair temporal DOM telemetry with a short Playwright `recordVideo` clip (or multi-frame strip spaced `200 ms` apart) inspected via `read_file` / `review-video`.
 
 Verify visually what DOM assertions can miss:
 - Overlay graphics align pixel-accurately with underlying decoded media (no frozen/offset skeleton, no floating disconnected trails, no opaque sprite boxes).
