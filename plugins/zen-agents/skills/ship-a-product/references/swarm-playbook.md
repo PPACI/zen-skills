@@ -21,21 +21,11 @@ Reference checklist for `ship-a-product`. Load this before launching the swarm a
 - Universal **Click-to-Evidence** IDs on every aggregated bucket or chart point.
 - Persistence survival across restarts for every user action button (`Save`, `Lock`, `Override`, `Export`).
 
-### Phase B — Adversarial Hardening & Parallel Test Swarm (after integration)
-Before calling a multi-feature build ready, run a dedicated risk-driven hardening swarm (prefer risk-driven adversarial tests on real pipelines over dogmatic mock-heavy TDD):
-
-1. **Read-Only Audit & Plan Wave**:
-   - `test-architect` maps every live/async/UI surface and designs a disjoint 3-track test plan.
-   - `qa-chaos` audits real failure modes in code and challenges the plan across this mandatory checklist:
-     - *Network & real-time*: Wi-Fi drops, half-open sockets (missing Pong/app-level heartbeat deadlines), reconnect storms, duplicate/out-of-order frames, single-owner ingest vs dual-tab double-billing, backpressure/OOM when inference lags behind ingest.
-     - *Concurrency & persistence*: DB/WAL lock contention under parallel writes, blocking mutexes held across long compute stalling fast UI mutations, cold-cache concurrent file generation (require unique `.{uuid}.tmp` + atomic rename), stale cross-entity/match-switch async writes, React stale closures & effect dependency teardown storms.
-     - *Security & malformed inputs*: trailing-slash/path-traversal bypasses, stripped/cross-origin Referer, strict session locks, empty/truncated/corrupt uploads & binary frames, missing API keys (explicit non-fatal warning, never silent drop), `NaN`/non-finite propagation, unmount `AbortController` leaks, client/server clock skew.
-     - *Parallel test hygiene*: zero process-global `set_var`/singleton mutations across parallel test threads, isolated per-worker `DATA_DIR` + cloned DB snapshot, dynamic ephemeral ports (`listen(0)`), and `SIGKILL` cleanup with `0` orphan processes.
-   - `qa-operator` audits high-pressure real-world workflows, state-machine edge cases, multi-screen sync, empty-to-populated honesty, and multi-viewport layout/touch targets.
-2. **Parallel Fix + 3-Track Test Execution (peer-to-peer bounce)**:
-   - Fix audited P0/P1 bugs + isolation hooks first (`backend-fixer`, `frontend-fixer`), then keep fixers parked (`waiting`) on standby.
-   - Run 3 disjoint test tracks in parallel: (a) fast parallel unit/integration chaos tests, (b) real-fixture/real-pipeline streaming & concurrency tests (exercising real decoders/models/DBs, not synthetic stubs), and (c) multi-worker Playwright E2E (`workers >= 2`, isolated server/DB per worker).
-   - Route any bug discovered by a test track directly to `@backend-fixer` / `@frontend-fixer` with exact repro + root cause, then re-verify immediately.
+### Phase B — Adversarial Hardening & Parallel Test Swarm (via `challenge-my-code`)
+Delegate Phase B directly to the **`challenge-my-code`** skill (and its `references/failure-modes.md` checklist):
+- Wave 1 read-only `test-architect` + `qa-chaos` + `qa-operator` audit real failure modes (network/WS half-open drops, backpressure, locks, cold-cache `.tmp` races, stale closures, security bypasses, unmount leaks, parallel test hygiene).
+- Wave 2A fixes audited P0/P1 bugs + worker-isolation hooks (`DATA_DIR`, ephemeral ports) and leaves fixers parked (`waiting`).
+- Wave 2B builds 3 parallel test tracks (fast unit/chaos, real-fixture pipeline, multi-worker Playwright E2E) with direct peer-to-peer bug routing back to fixers.
 
 ### Phase C — Live 3-Persona Playwright Simulation & Independent Full-Gate Verifier
 Run `test-the-ux` against the real compiled app using **Playwright (`channel: 'chrome'`)** with fail-fast `pageerror`, `console.error`, and HTTP `>= 400` listeners (using Chrome DevTools MCP when diagnosing tricky DOM/layout/network trace failures, never background-tab or stealth `chrome-cdp` captures):

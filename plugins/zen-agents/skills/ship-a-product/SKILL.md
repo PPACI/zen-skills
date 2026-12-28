@@ -16,7 +16,7 @@ Skip for single-file fixes, isolated refactors, or tasks whose spec and UI are a
 1. **Challenge before building**: never jump straight from a prompt to code. Kill shiny gadgets and missing-table-stakes traps upfront via independent read-only critics.
 2. **Hard separation of calculation vs. synthesis**: never let an LLM perform arithmetic on raw bulk dumps or emit arbitrary unverified HTML/CSS. Ground numbers in deterministic queries/tests and link every displayed metric to its underlying evidence (*Zero Dead Pixels*).
 3. **Honesty over demo theater**: no fake filter buttons, no hardcoded single-demo fallbacks, no fudged benchmarks. Report real measured wins alongside real limits.
-4. **Risk-driven adversarial hardening over dogmatic TDD**: long multi-feature builds always hide concurrency, network, state-sync, and real-data bugs that happy-path unit mocks miss. Before shipping, unleash independent read-only QA experts (`qa-chaos` + `qa-operator`) to hunt concrete failure modes, then lock every fix with fast parallel unit/chaos suites, real-fixture pipeline tests, and multi-worker browser E2E.
+4. **Risk-driven adversarial hardening over dogmatic TDD**: long multi-feature builds hide concurrency, network, state-sync, and real-data bugs that happy-path mocks miss. Always invoke **`challenge-my-code`** after feature integration to hunt failure modes and lock them down with fast parallel unit, real-fixture, and multi-worker E2E suites.
 5. **Live verification or it didn't ship**: unit tests alone miss UI crashes, text collisions, and awkward flows. Every ship requires a real browser walkthrough simulating real users plus an independent read-only full-gate verifier until `0 P0`, `0 P1`, and `0` flakes remain.
 
 ## Workflow
@@ -54,30 +54,21 @@ This skill explicitly authorizes calling the `swarm` tool to run parallel implem
 
 Instruct every author to post its exact DB/API/JSON schemas to the board within its first few minutes. Have `qa-reviewer` audit all posted contracts immediately for field mismatches, missing statistical/safety guards, compliance leaks, or dead-end links so bugs are fixed *before* integration.
 
-### 5. Run an Adversarial Hardening & Parallel Test Swarm (Phase B QA)
+### 5. Run `challenge-my-code` — Adversarial Hardening & Parallel Test Swarm (Phase B QA)
 
-Once feature tracks compile and wire cleanly, run a dedicated **bug-hunting & test-hardening swarm** before sign-off (never skip this on multi-feature or long `/goal` runs):
+Once feature tracks compile and wire cleanly, **load and execute the `challenge-my-code` skill** before sign-off (never skip on multi-feature or long `/goal` runs):
 
-- **Wave B1 — Independent Failure-Mode Audit & Test Plan (read-only, parallel)**:
-  1. `test-architect`: maps every live, async, stateful, and UI surface plus committed real fixtures; designs a 3-track parallel test plan with disjoint file ownership and worker-isolation hooks (`DATA_DIR` override, ephemeral ports).
-  2. `qa-chaos` *(Systems, Concurrency, Network & Security Critic)*: hunts real failure modes in the integrated code — disconnects & half-open sockets, reconnect storms, backpressure/OOM, malformed/corrupt payloads, DB/WAL lock contention, cold-cache file races, stale cross-entity/closure races, security/isolation bypasses, unmount/abort leaks, clock skew, `NaN` propagation, and parallel test-worker collisions.
-  3. `qa-operator` *(Real-World Workflow & Demo Critic)*: stress-tests high-pressure operator journeys, state transitions, multi-screen sync, empty-to-populated honesty, and multi-viewport layout/touch resilience.
-- **Wave B2 — Fix Audited Bugs + Implement 3 Parallel Test Tracks (peer-to-peer bug bounce)**:
-  - Land audited P0/P1 fixes first on strictly disjoint fixers (`backend-fixer` / `frontend-fixer`), including test-isolation hooks (`DATA_DIR`, ephemeral ports). Keep fixers parked in `waiting` state while tests run.
-  - Fan out 3 disjoint test tracks in parallel:
-    1. **Fast Parallel Unit/Integration Chaos Suite**: isolated temp dir/DB + ephemeral port per test (never mutate process-global env vars across parallel threads), covering state machines, security matrices, WAL/concurrency stress, malformed payloads, and half-open timeouts.
-    2. **Real-Fixture / Real-Pipeline Suite**: stream or feed real committed fixtures through the actual processing/ML/storage pipeline under backpressure and abrupt disconnects — never rely solely on mocks that mask real timing, noise, or physics bugs.
-    3. **Multi-Worker Isolated E2E Suite** (`workers >= 2`, per-worker isolated DB/server, ephemeral ports, `SIGKILL` teardown, `0` orphan processes): runs real workflows, offline/reconnect chaos, rapid route-switch/unmount aborts, and multi-viewport gates in parallel.
-  - **Direct peer-to-peer bug routing**: whenever a test track uncovers a real production bug, it posts the exact repro + root cause directly to the owning fixer (`@backend-fixer` / `@frontend-fixer`) and re-runs once fixed.
+- Runs its Wave 1 read-only failure-mode audit (`test-architect` + `qa-chaos` + `qa-operator`), Wave 2A disjoint bugfixes + test-isolation prep, and Wave 2B parallel 3-track hardening suites (fast unit/chaos, real-fixture pipeline, multi-worker isolated E2E) with direct peer-to-peer bug routing to parked fixers.
+- Keep `challenge-my-code`'s independent read-only `verifier` as the final gate once Phase C persona checks are folded into the E2E suite.
 
-### 6. Run Live Multi-Persona Simulation & Independent Full-Gate Verifier (Phase C QA)
+### 6. Run Live Multi-Persona Simulation & Final Verifier Sign-Off (Phase C QA)
 
-- Apply **`test-the-ux`** (Playwright `channel: 'chrome'` + fail-fast `pageerror` / `console.error` / HTTP `>= 400` listeners; Chrome DevTools MCP for tricky DOM/network failures; never `chrome-cdp` for product QA) across **3 distinct personas** with **anti-vacuity assertions** (`frames/items >= N`, `videoWidth > 0`, `readyState >= 2`, real CRUD persistence across `page.reload()`):
+Ensure the permanent Playwright suite (`test-the-ux`, `channel: 'chrome'`, fail-fast `pageerror` / `console.error` / HTTP `>= 400` listeners; Chrome DevTools MCP for tricky DOM/network failures; never `chrome-cdp` for product QA) exercises **3 distinct personas** with **anti-vacuity assertions** (`frames/items >= N`, `videoWidth > 0`, `readyState >= 2`, real CRUD persistence across `page.reload()`):
   1. **Primary Operational User** (core job under real time pressure + compliance/safety gates),
   2. **Power User / Operator** (deep workflows, shortcuts, full CRUD + reload truth, imports/exports, error/override paths),
   3. **Buyer / Decision-Maker (Marketing & WOW Test)** (first-impression visual craft, onboarding/pitch flow, honesty vs. incumbents, top 3 high-impact polish upgrades).
-- Spawn a strictly **read-only `verifier`** after all authors stop to run the **entire sequential verification gate** cleanly (zero build/GPU/ANE contention across workers: unit + real-fixture/long + build + multi-worker E2E), check `0` orphan processes, audit Git hygiene, and visually inspect full-window screenshots of every primary screen via `read_file` (flagged with `Screenshot: <path> | <summary>` for the Swarm UI).
-- Route any late failure, race, flake, or `P0`/`P1`/WOW defect directly back to the owning author, rebuild, and re-run the full gate until the verdict is **`PASS` (`0 P0`, `0 P1`, `0` flakes, `0` console/HTTP errors)**. Inspect key final screenshots yourself before approving release.
+
+Have `challenge-my-code`'s strictly **read-only `verifier`** run the entire sequential gate cleanly (`0` failures, `0` flakes, `0` orphan processes) and visually inspect full-window screenshots of every primary screen via `read_file` (flagged with `Screenshot: <path> | <summary>`). Route any remaining `P0`, `P1`, or WOW upgrade directly to the owning author and re-verify until **`PASS`**. Inspect key final screenshots yourself before approving release.
 
 ### 7. Ship cleanly with measured proof
 
