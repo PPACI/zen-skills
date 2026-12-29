@@ -9,13 +9,13 @@ Run a closed-loop, evidence-driven content production and self-improvement cycle
 
 ## Studio profile contract
 
-Read the studio profile first (default: `<workspace>/growth/loop.md`, or the path supplied in the prompt). See [references/profile-template.md](references/profile-template.md) for the full schema. If no profile exists yet, draft one with the user before running an unattended cycle.
+Read the studio profile first (default: `<workspace>/growth/loop.md`, or the path supplied in the prompt). See [references/profile-template.md](references/profile-template.md) for the full schema. If no profile exists yet, draft one with the user before running an unattended cycle. Explicit constraints in the run prompt override the studio profile for that cycle (propagate them verbatim to subagents and flag any drift at the end so the schedule prompt or profile can be realigned).
 
 The profile declares:
-- **Operating mode** (`factory_training` | `audience_sprint` | `compounding`)
+- **Operating mode** (`factory_training` | `audience_sprint` | `compounding`), with optional per-channel `channel_modes` overrides when mature channels graduate faster than lagging ones
 - **North Star & anti-vanity rules** (target metrics plus filters against empty autoplay reach)
-- **Channels, slots & access rules** (analytics sources, publishing cadence, anti-cannibalization rules, browser/API constraints)
-- **State files & tracker** (strategy doc, experiment journal, daily learnings folder, backlog/tracker)
+- **Channels, slots & access rules** (analytics sources, compliance/inbox surfaces, publishing cadence, anti-cannibalization rules, browser/API constraints)
+- **State files, product sources & tracker** (strategy doc, experiment journal, daily learnings folder, backlog/tracker, and optional product repos/changelogs)
 - **Agents & format skills** (producer, strictly read-only independent reviewer, optional audio/media specialist, content ops)
 - **Authorized levers & hard guardrails** (which skills/templates/code may be edited, spend caps, git/publishing safety)
 - **Reporting language & format**
@@ -34,8 +34,8 @@ The profile declares:
 
 ### Phase 1 — Context & live telemetry harvest
 
-1. Read the studio profile, workspace rules (`AGENTS.md`), strategy doc, experiment journal, durable knowledge notes, and the **newest entry** in the daily learnings directory (inheriting continuity of editorial taste and conviction, not just numbers).
-2. Harvest live metrics for recent deliverables across every active channel listed in the profile (views/impressions, early hold/retention curve, average watch/read depth, full completion, likes, comments, shares, saves, follows/subs, geo/audience splits, and active ops defects such as dropped captions or missing tags). Respect all channel access constraints (for example, background-tab execution without stealing OS focus).
+1. Read the studio profile, workspace rules (`AGENTS.md`), strategy doc, experiment journal, durable knowledge notes, and the **newest entry** in the daily learnings directory (inheriting continuity of editorial taste and conviction, not just numbers). When product repositories or changelogs are declared in the profile, also inspect recent commits/releases so Phase 2 plans on today's real capabilities rather than yesterday's limits.
+2. Harvest live metrics for recent deliverables across every active channel listed in the profile (views/impressions, early hold/retention curve, average watch/read depth, full completion, likes, comments, shares, saves, follows/subs, geo/audience splits, active ops defects such as dropped captions or missing tags, and platform inbox/support/compliance notices). Respect all channel access constraints (for example, background-tab execution without stealing OS focus).
 3. Delegate syncing the collected metrics into the workspace tracker and experiment journal to the designated content-ops subagent. Never self-report unverified numbers.
 
 ### Phase 2 — Parallel 4-agent strategic diagnosis

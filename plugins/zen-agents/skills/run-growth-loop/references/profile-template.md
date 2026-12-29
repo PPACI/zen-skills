@@ -6,7 +6,8 @@ Copy this file into `<workspace>/growth/loop.md` and replace every placeholder w
 # <Studio / Brand Name> — Growth Loop Profile
 
 ## 1. Mission & Operating Mode
-- **Mode:** `factory_training` | `audience_sprint` | `compounding`
+- **Default Mode:** `factory_training` | `audience_sprint` | `compounding`
+- **Channel Mode Overrides (optional):** e.g. `IG/FB: compounding`, `YT/TT: factory_training`
 - **Current Testbed / Focus:** <what formats/topics this loop currently produces>
 - **Long-Term Destination Audience:** <optional target audience once the factory/skills mature>
 - **Reporting Language:** <e.g., concise French with clickable file:// links>
@@ -16,11 +17,13 @@ Copy this file into `<workspace>/growth/loop.md` and replace every placeholder w
 - **Compounding KPIs (post-threshold):** <reach, retention, meaningful comments/shares, follower velocity>
 - **Anti-Vanity Filter:** <e.g., discount low-hold autoplay spikes with < 1% engagement and 0 comments>
 
-## 3. State Files & Knowledge Base
+## 3. State Files, Product Sources & Knowledge Base
 - **Workspace Rules:** `<abs-path>/AGENTS.md`
 - **Strategy Plan:** `<abs-path>/growth/growth-plan.md`
 - **Experiments Journal:** `<abs-path>/growth/experiments-journal.md`
 - **Daily Learnings Dir:** `<abs-path>/growth/daily-learnings/`
+- **Product Repos / Changelogs (optional, checked in Phase 1):** `<abs-path-to-product-repo>` (`git log -n 5`)
+- **Compliance & Support Inboxes (optional, checked in Phase 1):** <e.g., Meta Business Suite Messagerie, YouTube Studio Notices>
 - **Durable Memory Note:** `<abs-path-to-knowledge-note>.md`
 - **Content Tracker:** <Sheet ID / Notion DB / CSV path>
 - **Backlog Floor:** <e.g., >= 10 ready ideas across active pillars>
