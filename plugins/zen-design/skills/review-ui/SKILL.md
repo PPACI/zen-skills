@@ -28,9 +28,10 @@ Choose the mode:
 - **Standard Audit** *(default)*: review source files, screenshots, and/or live app flows → `PASS` or `NEEDS FIXES` + priority table + off-rubric critiques.
 - **Blind Jury Mode** *(called by `pitch-me-ui`)*: rank neutral candidate images (`v1.png`, `v2.png`, `v3.png`) blindly → `Winner: v1 | v2 | v3 (or explicit hybrid)` + 1-line rationale per variant + P0/P1 fixes.
 
-### 2. Gather visual and runtime evidence first
+### 2. Gather visual, vision, and runtime evidence first
 
-Because the reviewer subagent runs strictly read-only (no write or shell execution tools), capture any required runtime artifacts in the parent (or via the browser subagent) **before** launching the reviewer:
+Because the reviewer subagent runs strictly read-only (no write or shell execution tools), gather and pass these inputs **before** launching the reviewer:
+- **Product vision / UX spec** (if present in the repo, e.g. `docs/ux-spec/screen-flow.md` or design brief) so the reviewer reads the vision and challenges the UI against it for end-to-end coherence.
 - Rendered screenshots or candidate mockups (Retina / target viewports, including `320 px` / `390 px` for mobile).
 - Live interactive walkthrough notes (feedback, panel reversibility, console errors) when reviewing a runnable app.
 - Relevant test output or contract payload samples if verifying data/error handling.
