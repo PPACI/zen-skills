@@ -23,7 +23,17 @@ After completing Gate 1, inspect `<out_dir>/report.json`, `overview_sheet.png`, 
 - **Overlay / VFX Compositing Craft Audit (when overlays or simulations sit over artwork, UI, or focal subjects):** Compare composited frames against the clean underlying plate/art (never only `v2` vs. `v1`). Flag flat milky washout, contrast/texture collapse, muddy halos, opaque VFX streaking across subjects/faces, or foreground lineart buried *under* trails as a **blend-mode / masking / z-order defect** (`Major`), not a scalar-opacity tweak. *(Exempt: flat matte UI cards, opaque badges/captions, dark-room optical/glass reels, and intentional thermal-camera POV effects.)*
 - **Simulation / Render Resolution & Boundary Smoothness Audit (on all CFD, thermal, shader, or procedural scenes):** Inspect full-resolution `keyframe_*.png` closely around curved obstacles, silhouettes, wakes, and gradients. If an under-resolved simulation grid stretched onto high-res output or coarse wall blocks peeking behind curved sprites produce visible pixelation, blocky stairstep jaggies, or low-res halos, flag as **`Major` (`FIX_BEFORE_POSTING`)** and require increasing the simulation/render grid resolution and cleanly masking boundary stairsteps.
 
-### Gate 3 — QA Rubric, Adversarial Verification & Unbound Critic Pass
+### Gate 3 — QA Rubric, Cognitive Load, Adversarial Verification & Unbound Critic Pass
+- **Cognitive Load & Mayer Multimedia Gate** *(always run via injected `reduce-cognitive-load` rubric — `Universal` + `Video & Motion`, plus `Diagram & Graph` when diagrams appear)*:
+  - **Competing focal zones:** `≤ 2–3` active visual elements per beat; cut filler motion and spotlight the active change progressively.
+  - **Visual–narration redundancy:** visuals *show* while speech *explains*; captions on narrated clips stay concise and never compete with a simultaneous prose wall.
+  - **Spatial–temporal contiguity & settle hold:** attach labels near targets, sync audio cues to visual reveals, and hold complex reveals `≥ 1.0–1.5 s` (or `max(1.5, wordCount × 0.35 + 0.8) s` for readable text) so working memory settles.
+  - **Eye-trace continuity:** keep each cut's incoming focal anchor near the previous beat's final fixation point to minimize saccade jumps.
+  - **Diagram feed legibility:** verify node-edge diagrams stay readable when downscaled to feed preview size without colliding strokes, ambiguous pills, or `< 18 px` (scaled) parallel crowding.
+- **Show, Don't Tell & Diegetic Proof Gate** *(always run via injected `show-dont-tell` rubric — `Universal` + `Video, Motion & Simulation`, plus `Diagram & Spatial Canvas` when diagrams appear)*:
+  - **Hitchcock Silent Test:** Muted at `1.0×`, confirm a cold viewer still grasps the subject, comparison/conflict, and outcome directly from visual action.
+  - **Diegetic / Spatial proof (`L2–L3`) over declarative text (`L0–L1`):** Flag static text verdict cards, raw telemetry/formula walls, or passive scenes that *tell* an outcome instead of showing the physical or live-interface consequence directly.
+  - **Interdependent layers (McCloud):** Visual shows what happens while callouts/voiceover carry complementary meaning — flag duo-specific verbatim duplication and premature text spoilers.
 - **Active QA Rubric:**
   - If the caller provides a project or format `## QA Rubric`, grade every axis faithfully against its exact thresholds, safe zones, typography floors, unit rules, and any stated A/B test hypothesis.
   - If no custom rubric is provided, grade against the **Default General QA Rubric** below (plus any attached format addendum, such as `vertical-9x16.md`). Do not impose an unrelated brand house style, palette, or audio policy when none was requested.
@@ -49,6 +59,8 @@ Inspect both videos natively (Gate 1) and via their `inspect_video.py` telemetry
 
 Keep output concise, direct, and evidence-backed.
 - **Verdict:** `SHIP` | `FIX_BEFORE_POSTING` | `RETHINK` *(plus `Winner: A | B | Tie` in Pairwise A/B mode)*
+- **Cognitive Load:** `<score or est. range>/100 — <Airy | Clean | Moderate | Overloaded>` (compact table: `CLI Band | Top 3 Extraneous Load Drivers | Concrete Subtraction / Spacing Fixes` per the injected `reduce-cognitive-load` rubric)
+- **Show, Don't Tell:** `<Show-First | Mixed | Tell-Heavy>` (`L0–L3`, compact table: `Rating | Top Tell-Heavy Smells | Direct Visual / Diegetic Refactors` per the injected `show-dont-tell` rubric)
 - **Technical Gate & Rubric Summary:** Resolution/aspect, nominal vs. effective motion FPS, codec/`pix_fmt`, audio LUFS/dBTP/open & tail RMS (or `silent`), active rubric/profile name, pass/fail summary, 1-line Core Thesis, and pacing call (`too fast` | `just right` | `dragging`).
 - **Timestamped Findings Table** (priority-ordered: `Blocker` -> `Major` -> `Minor`, plus `1–3` `Strength` rows worth preserving):
 

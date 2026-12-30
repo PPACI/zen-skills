@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "zen-design",
-  "description": "Map multi-screen UX architectures and flows, pitch multi-variant UI prototypes, run platform-split static UI reviews, verify live web apps with Playwright runtime UX invariants, run independent telemetry-backed video reviews, and publish illustrated Ligne Claire Apple Books EPUB 3 guides.",
+  "description": "Map multi-screen UX architectures and flows, pitch multi-variant UI prototypes, audit and reduce extraneous cognitive load, enforce Show Don't Tell direct visual/diegetic proof, run platform-split static UI reviews, verify live web apps with Playwright runtime UX invariants, run independent telemetry-backed video reviews, and publish illustrated Ligne Claire Apple Books EPUB 3 guides.",
   "author": {
     "name": "Pierre Paci",
     "url": "https://github.com/PPACI"

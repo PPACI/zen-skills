@@ -26,7 +26,7 @@ Read [references/ligne-claire-editorial.md](references/ligne-claire-editorial.md
 Before generating any images:
 
 - Break the source Markdown into **5–8 crisp chapters** sized for comfortable iPad reading (each chapter focused on one mental model, workflow, or decision set).
-- Select **1 flagship cover + 4–5 high-leverage interior illustrations** where a diagram genuinely replaces 3 paragraphs of prose (ecosystems, spatial maps, before/after mechanics, 3-frame operational storyboards). Never generate decorative filler art.
+- Select **1 flagship cover + 4–5 high-leverage interior illustrations** following **`show-dont-tell`** (`../show-dont-tell/references/rubric.md`, `Editorial, Playbook & Pitch` + `Diagram & Spatial Canvas`) where each diagram genuinely replaces 3 paragraphs of prose (ecosystems, spatial maps, before/after mechanics, 3-frame operational storyboards). Never generate decorative filler art.
 - Decide exact figure placement and concise 1–2 line captions that reinforce the visual takeaway.
 
 ### 2. Generate illustrations sequentially with visual inspection

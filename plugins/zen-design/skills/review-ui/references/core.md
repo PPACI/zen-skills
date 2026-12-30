@@ -34,14 +34,7 @@ Text is part of the design; every word must earn its space.
 - **Zero developer, API, or telemetry jargon**: Never leak internal field names, backend mechanics, queue/batch/cache terminology, version arrows, polling intervals, or engine internals into user-facing titles, badges, or buttons (e.g. `Local batch queue`, `SQLite cache`, `heaterOn`, `pumpOn`, `LIVE 2s`, `WASM`, `FPS`, `v3 → v4`, `JSON`, `buffer`).
 - **Zero prompt, conversation, or changelog leaks (present-state copy only)**: End users never saw the prompt, the previous sprint, or what changed in the last PR. Flag any UI copy that narrates migration deltas, prior-state comparisons, or builder instructions (`(unchanged)`, `(inchangé)`, `(kept)`, `(legacy)`, `(historique)`, `(previously X)`, `"without env vars"`, `"replaces v3"`, `"migrated from…"`). Every label must state only what the control or module *is* right now.
 - **Zero self-describing format labels (`P1` Microcopy Gate)**: Never narrate a widget's own visual format in its title or subtitle when the user can already see what it is (e.g. `"Latency · Time Series"`, `"Revenue · Bar Chart"`, `"Orders · Table"`, `"Ball Speed · Série temporelle"`, `"SVG Diagram · …"`). Cut superfluous format words — keep only the domain subject (`"Latency"`, `"Revenue"`, `"Ball Speed"`).
-- **Show, Don't Tell (`P1` Visual Design Gate)**: Whenever a UI places side prose cards, bullet explanations, or callout boxes next to a visual to *tell* the user something that belongs *inside* the visual, flag it and require drawing it directly in the visualization so anyone grasps the meaning in 1 second without reading explanations:
-  - **Observability / SRE**: Don't write *"p99 breached the 250 ms SLO three times after deploy v4.2"* in a side card — draw the dashed `250 ms` SLO threshold line, shade the breach segments in red, and place a vertical `v4.2` deploy marker directly on the latency timeline.
-  - **Finance / Trading**: Don't write *"Price broke above 200-day moving average with stop-loss at $142 and target $168"* beside the chart — render the moving-average curve, a red horizontal stop-loss line (`$142`), and a shaded green take-profit band (`$168`) directly on the price canvas.
-  - **Health / Nutrition**: Don't write *"Protein reached 135 g out of your 150 g daily goal (15 g remaining)"* next to a plain bar — draw the `150 g` goal notch directly on the bar, fill to `135 g`, and hatch the `15 g` gap right inside the track.
-  - **Logistics / Maps / Geo**: Don't write *"3 deliveries fell outside the 30-min downtown zone"* beside a map — shade the 30-min isochrone polygon directly on the map and plot the 3 red pins visibly outside its boundary.
-  - **E-commerce / Funnel Analytics**: Don't write *"Biggest drop-off happens between Shipping and Payment (−42%)"* in a callout box — encode step widths proportionally on the funnel itself and highlight the widest narrowing gap (`−42%`) directly on the connector.
-  - **Project / Schedule Timelines**: Don't write *"Design review blocks API ship by 4 days"* in a sidebar — draw the dependency arrow and highlight the 4-day overlap directly on the Gantt/timeline bars.
-  - **Sports / Spatial Geometry**: Don't write *"Target zone Z2/3 hit 12/19, +14° left drift on Z1 serves, 24° drop angle"* in prose cards next to a court — shade the green `Z2/3` target box on the court, plot all 19 trajectories with the red `+14°` drift wedge outside it, and draw the `24°` / `52°` geometric angle arcs directly at contact.
+- **Show, Don't Tell (`P1` Visual Design Gate)**: Apply the injected `show-dont-tell` rubric (`Universal` + `UI & Data Visualization`, plus `Diagram & Spatial Canvas` when applicable). Whenever a UI places side prose cards, bullet explanations, detached legends, or callout boxes next to a visual to *tell* the user something that belongs *inside* the visual (`L0–L1`), flag it as `P1` and require an `L2–L3` direct inline or spatial encoding (threshold lines, goal notches, shaded breach/target bands, direct mark labels, proportional connectors, or on-canvas geometry) so anyone grasps the meaning in `~1 s` without reading explanations, while keeping crisp `1–4` word labels and exact values intact (Booth's Guardrail).
 - **Zero redundant text**: Cut item counts above short lists (`"14 items"`), repeated units or values (`"Start 350 ml"` directly under a giant `350 ml` dial), hedging tildes (`~19.4 g` → `19.4 g`), and manual-dismiss success banners when the UI transition already confirms the action.
 - **100% language, natural phrasing & locale consistency**: Reject mixed-language leaks (including error messages bubbling up from models/services) and unnatural literal translations. Match target locale typography (decimal separators, non-breaking spaces before units/punctuation, en/em dashes) and idiomatic button grammar (e.g., in French UIs, use concise infinitive verbs on action buttons — `Boucler`, `Enregistrer`, `Exporter` — rather than clunky noun phrases like `"Boucle sur l'action"`).
 
@@ -49,6 +42,13 @@ Text is part of the design; every word must earn its space.
 - Calculate actual available inner width (`containerWidth - outerPadding*2 - cardPadding*2`) and verify every horizontal stack, grid column, and pill against worst-case text (max numbers + units, long user-created names, full error strings).
 - Flag any column or readout where numeric values or short labels can break mid-value (`93\n°`, `8\n8°`) or truncate prematurely (`encrypted toke...`).
 - Ensure error banners and multi-line alerts expand cleanly so full recovery messages stay readable.
+
+### 3b. Cognitive Load & Visual Crowding Gate
+Apply the injected `reduce-cognitive-load` rubric (`Universal` + `UI & Screen`, plus `Diagram & Graph` for diagrams, flows, or node-edge canvases):
+- **Working-memory chunk cap:** `≤ 4` ungrouped primary chunks per region, card, or toolbar cluster.
+- **Crowding & spacing:** flag cramped parallel edges (`< 18 px` severe / `< 26 px` marginal), node clearance `< 16–18 px`, group border hugging `< 10 px`, tight card gutters, or low whitespace breaking Gestalt grouping.
+- **Action budget & chrome restraint:** enforce Hick-Hyman focus (`1` primary CTA, secondary actions disclosed progressively) and strip redundant borders, badges, and microcopy that waste data-ink.
+- **Diagrams/graphs:** report `cli_score` band (`< 20` Airy, `20–35` Clean, `35–55` Moderate, `≥ 55` Overloaded) — mark `est.` when geometry is not measured programmatically — and flag crossings, acute angles, micro-jogs, port crowding, or ambiguous label pills.
 
 ### 4. Discoverability & Data/Error Contracts
 - Every icon-only control, truncated title, and truncated error must remain discoverable via the platform's appropriate mechanism (tooltip, accessible label, or inline cue).
@@ -76,7 +76,7 @@ Never stop at the checklist. Step back as a picky end user / staff product desig
 Use the contract matching the requested mode. Keep output sharp, direct, and zero fluff.
 
 ### Standard Audit Mode *(default)*
-Lead with a verdict (`PASS` | `NEEDS FIXES`) and one priority-ordered table:
+Lead with a verdict (`PASS` | `NEEDS FIXES`), the compact **Cognitive Load** line (`<score or est. range>/100 — <Airy | Clean | Moderate | Overloaded>` + Top 3 extraneous load drivers + subtraction/spacing fixes per the injected `reduce-cognitive-load` rubric), the compact **Show, Don't Tell** line (`<Show-First | Mixed | Tell-Heavy>` + dominant `L0–L3` encoding + top Tell-to-Show refactors per the injected `show-dont-tell` rubric), and one priority-ordered table:
 
 `Severity (P0/P1/P2) | Location | Issue | Concrete Fix`
 
@@ -84,6 +84,8 @@ Follow with **Off-Rubric Critiques & Upgrades** *(required whenever anything out
 
 ### Blind Jury Mode *(when invoked from `pitch-me-ui`)*
 1. **Verdict**: `Winner: v1 | v2 | v3 (or explicit hybrid)`
-2. **Per-variant rationale**: 1 concise line per candidate (`v1`, `v2`, `v3`) grounded in direct visual inspection.
-3. **Required P0/P1 fixes before implementing the winner**: priority-ordered table (`Severity | Variant / Region | Issue | Concrete Fix`) covering visual defects, perspective/baked-text artifacts, missing affordances, opaque sprite backgrounds, hardcoded demo assumptions, and low-ROI widgets.
-4. **Off-Rubric Critiques & Upgrades**: 1–3 candid observations (or `None`).
+2. **Cognitive Load**: `<winner score or est. range>/100 — <Airy | Clean | Moderate | Overloaded>` (plus 1-line comparison of extraneous load across variants).
+3. **Show, Don't Tell**: `<Show-First | Mixed | Tell-Heavy>` (`L0–L3`, plus 1-line comparison of direct visual encoding vs. side-prose tells across variants).
+4. **Per-variant rationale**: 1 concise line per candidate (`v1`, `v2`, `v3`) grounded in direct visual inspection.
+5. **Required P0/P1 fixes before implementing the winner**: priority-ordered table (`Severity | Variant / Region | Issue | Concrete Fix`) covering visual defects, perspective/baked-text artifacts, missing affordances, opaque sprite backgrounds, hardcoded demo assumptions, and low-ROI widgets.
+6. **Off-Rubric Critiques & Upgrades**: 1–3 candid observations (or `None`).

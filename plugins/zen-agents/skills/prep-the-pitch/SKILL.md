@@ -15,7 +15,7 @@ Skip for generic marketing copywriting without a concrete product or audience, o
 
 1. **Code-grounded, never slide-deck fluff**: inspect the actual routes, widgets, verbatim UI labels, badge/color states, and backend alert strings first. Never pitch a hypothetical feature or leave an unexplained label on screen that could blindside the presenter live.
 2. **Builder credibility over fake expertise**: coach the presenter to own their technical/product role honestly (*"I am not here to teach you your craft — I am here to show what we already automate on your real data and tune it to how you work"*). Domain experts spot fake domain authority in seconds, but deeply respect builders who did their operational homework.
-3. **Operational value before technical architecture**: explain every widget by the real-world decision, time budget, and regulatory constraint it solves — never by its database tables or model names.
+3. **Operational value & Show, Don't Tell before architecture**: explain every widget by the real-world decision, time budget, and regulatory constraint it solves — never by its database tables or model names. Apply **`show-dont-tell`** (`Editorial, Playbook & Pitch`): anchor every claim in a live product screen on real buyer data or one concrete operational scenario rather than abstract slideware promises.
 4. **Protect expert ergonomics**: when evaluating in-app help or tooltips proposed during prep, separate **domain jargon the practitioner already knows** (never clutter time-pressured pro screens with beginner `?` badges) from **proprietary formulas and statistical thresholds** (where a subtle `i` method/threshold indicator builds trust).
 
 ## Workflow

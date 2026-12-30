@@ -27,13 +27,14 @@ Vary structure, hierarchy, navigation, or art direction — never produce three 
 
 - **Screens & navigation flows**: prefer self-contained HTML/CSS/SVG mockups rendered at crisp Retina resolution via headless browser (zero garbled text, exact typography, easy to turn directly into production code). Use image generation APIs when exploring broad visual directions quickly.
 - **Bespoke visual assets** (aerial courts, maps, diagrams, icons, transparent sprites): use an image generation model anchored to a real reference frame when available. Request native alpha transparency (`RGBA PNG`) for overlaid sprites; fall back to clean vector markers rather than shipping opaque rectangular boxes.
+- **Show, Don't Tell by construction** *(see `../show-dont-tell/references/rubric.md`)*: encode thresholds, target bands, deltas, active state, and spatial geometry directly inside charts, maps, and canvases (`L2–L3`) rather than parking explanatory side prose cards or detached legends next to visuals.
 - Save all candidates with neutral labels (`v1.png`, `v2.png`, `v3.png`) in a scratch or `variants/` directory.
 
 ### 3. Convene an independent blind jury
 
 Launch **at least 2 independent, read-only reviewers in parallel** (never self-judge the winner):
 
-- **UI/UX reviewer (via `review-ui` skill)**: follow the `review-ui` skill in **Blind Jury Mode** — select the matching platform reference(s) (`web`, `mobile`, and/or `macos`) alongside `core.md`, and dynamically create/invoke a strictly read-only UI reviewer subagent (`define_subagent` with `EnableWriteTools: false` + `invoke_subagent`, or an isolated read-only subagent on harnesses without `define_subagent`). Do not rely on a pre-installed native `ui-reviewer` agent file.
+- **UI/UX reviewer (via `review-ui` skill)**: follow the `review-ui` skill in **Blind Jury Mode** — select the matching platform reference(s) (`web`, `mobile`, and/or `macos`) alongside `core.md` (which automatically injects `reduce-cognitive-load` and `show-dont-tell`), and dynamically create/invoke a strictly read-only UI reviewer subagent (`define_subagent` with `EnableWriteTools: false` + `invoke_subagent`, or an isolated read-only subagent on harnesses without `define_subagent`). Do not rely on a pre-installed native `ui-reviewer` agent file.
 - **Domain / user reviewer**: judges real-world usefulness, domain accuracy, legibility under real task conditions, and credibility (use the project's read-only domain reviewer agent if one exists, or dynamically define an ephemeral read-only domain subagent).
 
 Instruct every reviewer to:

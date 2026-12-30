@@ -23,6 +23,8 @@ Identify:
 | --- | --- | --- |
 | Core *(always)* | `references/core.md` | Every video review (human-first `1.0x` viewing, cadence/audio/compositing telemetry gates, built-in 6-axis **Default General QA Rubric**, adversarial verification, off-rubric critic, A/B order-swap, output contract). |
 | Vertical `9:16` | `references/vertical-9x16.md` | Vertical mobile shorts (`9:16`, e.g. `1080×1920`, `1440×2560`, Reels/Shorts/TikTok): universal `19.5:9` / `20:9` safe zones, phone HUD previews, full-frame edge audit, hook/tail RMS checks. |
+| Cognitive Load *(always)* | `../reduce-cognitive-load/references/rubric.md` | Inject `Universal` + `Video & Motion` (plus `Diagram & Graph` when frames display diagrams or flows) to audit Mayer multimedia load, pacing/settle holds, eye-trace continuity, and visual crowding. |
+| Show, Don't Tell *(always)* | `../show-dont-tell/references/rubric.md` | Inject `Universal` + `Video, Motion & Simulation` (plus `Diagram & Spatial Canvas` when frames display diagrams or flows) to enforce the Silent Test, diegetic/spatial proof over declarative text walls, and interdependent visual/audio layering. |
 | Project / Format Rubric *(optional)* | Caller-provided `## QA Rubric` file or section | Overrides the built-in Default General QA Rubric whenever the current project defines format-specific rules (brand DA, typography floors, no-code policy, unit conventions, retention hooks, or A/B hypotheses). |
 
 - **Optional focus context:** scene source file path, target platform/audience, audio policy (`silent` vs voiced/scored), A/B hypothesis, and transition timestamps worth `--burst` or `--native-burst`.
@@ -54,7 +56,7 @@ Key generated artifacts:
 
 ### 3. Read the selected reference files
 
-Read `references/core.md`, plus `references/vertical-9x16.md` when reviewing `9:16` vertical video, plus any project/format `## QA Rubric` file so you can inject their full contents directly into the reviewer subagent's system prompt (avoiding sandbox path issues and keeping the critic self-contained).
+Read `references/core.md`, the applicable sections of `../reduce-cognitive-load/references/rubric.md` (`Universal` + `Video & Motion`, plus `Diagram & Graph` when frames show diagrams or flows), the applicable sections of `../show-dont-tell/references/rubric.md` (`Universal` + `Video, Motion & Simulation`, plus `Diagram & Spatial Canvas` when frames show diagrams or flows), `references/vertical-9x16.md` when reviewing `9:16` vertical video, and any project/format `## QA Rubric` file so you can inject their full contents directly into the reviewer subagent's system prompt (avoiding sandbox path issues and keeping the critic self-contained).
 
 ### 4. Create and launch the read-only reviewer subagent
 
@@ -64,7 +66,7 @@ Read `references/core.md`, plus `references/vertical-9x16.md` when reviewing `9:
   1. Call `define_subagent`:
      - `Name`: `video-reviewer-<slug>` scoped to the profile mix (e.g., `video-reviewer-core`, `video-reviewer-9x16`, `video-reviewer-custom`) so switching format profiles later in the same session never collides.
      - `Description`: `"Adversarial, strictly read-only video critic."`
-     - `SystemPrompt`: full contents of `references/core.md`, concatenated with `references/vertical-9x16.md` (if vertical `9:16`) and any active project/format `## QA Rubric` section.
+     - `SystemPrompt`: full contents of `references/core.md`, concatenated with the applicable `../reduce-cognitive-load/references/rubric.md` sections, the applicable `../show-dont-tell/references/rubric.md` sections, `references/vertical-9x16.md` (if vertical `9:16`), and any active project/format `## QA Rubric` section.
      - `EnableWriteTools`: `false`
      - `EnableMCPTools`: `false`
      - `EnableSubagentTools`: `false`
@@ -76,7 +78,7 @@ Read `references/core.md`, plus `references/vertical-9x16.md` when reviewing `9:
   3. Stop calling tools and wait for the subagent's report. For revised takes in the same conversation, run `inspect_video.py` on the new render and message the existing reviewer via `send_message` using its `conversationId` so it verifies whether prior defects were actually resolved.
 
 - **Harnesses without `define_subagent` (Claude Code, Codex, generic subagent runners):**
-  - Launch an isolated read-only subagent (no file write/edit or shell permissions) with the assembled `references/core.md` + optional addenda/rubric prepended to its prompt, followed by the review mode, video path(s), telemetry `<out_dir>` path(s), and context.
+  - Launch an isolated read-only subagent (no file write/edit or shell permissions) with the assembled `references/core.md` + applicable `../reduce-cognitive-load/references/rubric.md` and `../show-dont-tell/references/rubric.md` sections + optional addenda/rubric prepended to its prompt, followed by the review mode, video path(s), telemetry `<out_dir>` path(s), and context.
 
 ### 5. Deliver the verdict and act
 

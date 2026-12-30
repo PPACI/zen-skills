@@ -21,6 +21,8 @@ Pick every platform that applies to the target surface:
 | Web | `references/web.md` | Desktop web apps, browser dashboards, responsive sites, HTML/CSS/SVG mockups. |
 | Mobile | `references/mobile.md` | Mobile web (`320–390 px`), responsive touch layouts, native iOS/Android apps. |
 | macOS | `references/macos.md` | Native macOS SwiftUI/AppKit apps, menu bar popovers, Liquid Glass surfaces. |
+| Cognitive Load *(always)* | `../reduce-cognitive-load/references/rubric.md` | Inject `Universal` + `UI & Screen` (plus `Diagram & Graph` when auditing diagrams, flows, or node-edge canvases) to score extraneous load and visual crowding. |
+| Show, Don't Tell *(always)* | `../show-dont-tell/references/rubric.md` | Inject `Universal` + `UI & Data Visualization` (plus `Diagram & Spatial Canvas` when auditing diagrams, maps, or spatial canvases) to catch `L0/L1` side-prose tells and enforce direct visual encoding. |
 
 Responsive web apps tested on both desktop and phones load `core.md` + `web.md` + `mobile.md`.
 
@@ -38,7 +40,7 @@ Because the reviewer subagent runs strictly read-only (no write or shell executi
 
 ### 3. Read the selected reference files
 
-Read `references/core.md` plus each selected platform reference file from this skill directory so you can inject their full contents directly into the subagent's instructions (avoiding sandbox path issues and loading only relevant platform checks).
+Read `references/core.md`, each selected platform reference file, the applicable sections of `../reduce-cognitive-load/references/rubric.md` (`Universal` + `UI & Screen`, plus `Diagram & Graph` when applicable), and the applicable sections of `../show-dont-tell/references/rubric.md` (`Universal` + `UI & Data Visualization`, plus `Diagram & Spatial Canvas` when applicable) from this plugin directory so you can inject their full contents directly into the subagent's instructions (avoiding sandbox path issues and loading only relevant checks).
 
 ### 4. Create and launch the read-only subagent
 
@@ -46,7 +48,7 @@ Read `references/core.md` plus each selected platform reference file from this s
   1. Call `define_subagent`:
      - `Name`: `ui-reviewer-<slug>` scoped to the platform mix (e.g., `ui-reviewer-web`, `ui-reviewer-mobile`, `ui-reviewer-web-mobile`, `ui-reviewer-macos`) so reviewing a different platform later in the same session never collides.
      - `Description`: `"Adversarial, strictly read-only UI/UX and microcopy reviewer for <platform(s)>."`
-     - `SystemPrompt`: full contents of `references/core.md` concatenated with the selected platform reference file(s).
+     - `SystemPrompt`: full contents of `references/core.md` concatenated with the selected platform reference file(s), the applicable `../reduce-cognitive-load/references/rubric.md` sections, and the applicable `../show-dont-tell/references/rubric.md` sections.
      - `EnableWriteTools`: `false`
      - `EnableMCPTools`: `false`
      - `EnableSubagentTools`: `false`
@@ -58,7 +60,7 @@ Read `references/core.md` plus each selected platform reference file from this s
   3. Stop and wait for the subagent's report. For re-verification after applying fixes in the same session, message the existing subagent via `send_message` using its `conversationId`.
 
 - **Harnesses without `define_subagent` (Claude Code, Codex, generic subagent runners):**
-  - Launch an isolated read-only subagent (no file write/edit permissions) with the assembled `references/core.md` + platform reference(s) prepended to its prompt, followed by the review mode, target paths, screenshot paths, and constraints.
+  - Launch an isolated read-only subagent (no file write/edit permissions) with the assembled `references/core.md` + platform reference(s) + applicable `../reduce-cognitive-load/references/rubric.md` and `../show-dont-tell/references/rubric.md` sections prepended to its prompt, followed by the review mode, target paths, screenshot paths, and constraints.
 
 ### 5. Deliver the verdict and act
 

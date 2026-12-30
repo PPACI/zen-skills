@@ -46,7 +46,7 @@ This skill explicitly authorizes calling the `swarm` tool to run parallel implem
   1. `backend-core`: schema, domain engine, interoperability, core APIs, and final module wiring.
   2. `logic-or-harness` *(when applicable)*: isolated subsystem (e.g., deterministic agent harness, query tools, provenance) exposed via a clean router/API hook.
   3. `ml-or-data` *(when applicable)*: real dataset/benchmark/fine-tuning pipeline evaluated honestly on a sealed holdout (`iterate-to-goal`), with media/weights strictly outside Git.
-  4. `frontend-ui`: full multi-screen UI, design-system polish, interactive flows, and pitch/demo mode.
+  4. `frontend-ui`: full multi-screen UI, design-system polish, interactive flows, and pitch/demo mode — encoding thresholds, state, and proof directly on visuals (`show-dont-tell` + `reduce-cognitive-load`) rather than side prose cards.
   5. `qa-reviewer`: strictly read-only contract auditor + live browser multi-persona simulator.
 - Leave `model` unset on `swarm{action:"add"}` so workers run on the user's chosen model. Keep coordinator turns short: review board posts, unblock peers, never code inline.
 

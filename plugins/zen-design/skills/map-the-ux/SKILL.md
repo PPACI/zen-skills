@@ -43,7 +43,7 @@ Merge overlapping tabs, cut widgets that duplicate physical displays or adjacent
 Draw a concise ASCII or Mermaid flow diagram showing how artifacts, selections, baselines, and evidence move across screens without dead ends:
 
 - **Closed operational loop**: preparation outputs (baselines, priors, checklists) automatically feed live/operational views; operational events feed review; review audits feed the next preparation cycle.
-- **Zero Dead Pixels (Click-to-Evidence)**: every summary metric, chart element, table cell, or AI-generated visual on an analytical screen must deep-link directly to its underlying source records or media in the inspection screen.
+- **Zero Dead Pixels (Click-to-Evidence) & Show, Don't Tell**: every summary metric, chart element, table cell, or AI-generated visual on an analytical screen must deep-link directly to its underlying source records or media in the inspection screen, and operational screens must encode thresholds, state, and spatial context directly on the primary visual (`../show-dont-tell/references/rubric.md`) rather than allocating screen zones to explanatory prose cards.
 - **Shared data contract**: state what lives in the core local/relational store vs. bulk/archive storage so deferred specialist screens plug in later without schema rewrites.
 
 ### 4. Stress-test with an independent read-only critique
@@ -59,5 +59,5 @@ Apply every `BLOCK` / `P0` cut directly to the screen map before presenting the 
 
 Present the finalized **Actors × Moments table**, **Screen Map**, **Cross-Screen Flow diagram**, **Hard Cuts / Deferred Scope**, and **Execution Sequence**. Once approved:
 
-- Hand off key screens to **`pitch-me-ui`** for multi-variant visual exploration.
+- Hand off key screens to **`pitch-me-ui`** for multi-variant visual exploration (paired with **`show-dont-tell`** and **`reduce-cognitive-load`**).
 - Hand off implemented views to **`review-ui`** for platform-split craft audits.
