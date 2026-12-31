@@ -36,7 +36,7 @@ The profile declares:
 
 1. Read the studio profile, workspace rules (`AGENTS.md`), strategy doc, experiment journal, durable knowledge notes, and the **newest entry** in the daily learnings directory (inheriting continuity of editorial taste and conviction, not just numbers). When product repositories or changelogs are declared in the profile, also inspect recent commits/releases so Phase 2 plans on today's real capabilities rather than yesterday's limits.
 2. Harvest live metrics for recent deliverables across every active channel listed in the profile (views/impressions, early hold/retention curve, average watch/read depth, full completion, likes, comments, shares, saves, follows/subs, geo/audience splits, active ops defects such as dropped captions or missing tags, and platform inbox/support/compliance notices). Respect all channel access constraints (for example, background-tab execution without stealing OS focus).
-3. Delegate syncing the collected metrics into the workspace tracker and experiment journal to the designated content-ops subagent. Never self-report unverified numbers.
+3. Delegate syncing the collected metrics into the workspace tracker and experiment journal to the designated content-ops subagent. Never self-report unverified numbers. Whenever an additional parallel subagent runs alongside Phases 1–4 (for example, community engagement or inbox triage), assign strictly disjoint file write ownership and a single exclusive owner of any shared browser/API session until it confirms all tabs closed before Phase 5 starts.
 
 ### Phase 2 — Parallel 4-agent strategic diagnosis
 
@@ -47,7 +47,7 @@ Spawn **4 parallel read-only `research` subagents** (preferring a high-reasoning
 3. **Distribution & Packaging Optimizer** — Audit titles, captions, tags, slots, cross-platform splits, bio/storefront positioning, binge linking, and publishing bugs.
 4. **Adversarial Skeptic** — Challenge weak narratives, small-sample noise, survivorship bias, vanity autoplay reach, and effort-vs-impact tradeoffs; propose the sharpest falsifiable A/B test with exact `H+24` and `H+48` Pass/Kill thresholds.
 
-**Polite-Perfect QA Trap Rule:** If internal QA scored near-perfect across 3 consecutive drops while real audience retention or conversion stayed flat, the Skeptic MUST audit and challenge the **Format Skill's QA Rubric itself** — not just the latest piece.
+**Polite-Perfect QA Trap Rule:** If internal QA scored near-perfect across 3 consecutive drops while real audience retention or conversion stayed flat — or while passive retention surged even as share, comment, like, or follow rates collapsed — the Skeptic MUST audit and challenge the **Format Skill's QA Rubric itself** (and propose removing or tightening stale rules), not just the latest piece.
 
 Synthesize the four reports into `<daily_log_dir>/YYYY-MM-DD.md` (local date) containing:
 - Live metrics snapshot & ops defects observed
@@ -77,8 +77,8 @@ Apply validated, high-leverage improvements strictly within the `authorized_leve
 ### Phase 5 — Archive, schedule, cleanup & executive report
 
 1. Delegate archiving verified `SHIP` deliverables and reusable assets to durable storage and updating the tracker to the content-ops subagent.
-2. Schedule verified deliverables into optimal non-cannibalizing slots across active channels (skipping platforms already occupied for that day or excluded by the platform-split rule). Verify rendered media, caption hydration, tags, and scheduled timestamp post-submit.
-3. Delete disposable local build artifacts only after durable archive and scheduling are confirmed.
+2. Schedule verified deliverables into optimal non-cannibalizing slots across active channels (skipping platforms already occupied for that day or excluded by the platform-split rule). Never trust a submit-button click alone: reload each platform's scheduled/content list view post-submit and assert the entry is actually scheduled (not left in draft or placeholder-caption state), with hydrated copy, tags, links, and exact target timestamp.
+3. Delete disposable local build artifacts only after durable archive and post-reload list-view scheduling verification are confirmed.
 4. **Resource & browser hygiene (non-negotiable):** Close every browser tab opened or used during Phases 1 and 5 (never closing pre-existing user tabs) and verify zero used tabs remain. Run this cleanup immediately even if Phases 4–5 stop early or are skipped.
 5. Deliver a concise executive report in the profile's reporting language with clickable `file://` links:
    - **(a) Live Metrics & Distance to Objective** — fresh cross-channel snapshot and gap to North Star (or mode status).
